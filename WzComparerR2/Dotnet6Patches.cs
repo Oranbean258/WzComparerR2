@@ -1,11 +1,27 @@
 ﻿#if NET6_0_OR_GREATER
 
+#if NET10_0_OR_GREATER
+
+namespace WzComparerR2
+{
+    internal static class Dotnet6Patch
+    {
+        public static void Patch()
+        {
+        }
+
+        public static void Unpatch()
+        {
+        }
+    }
+}
+
+#else
+
 using System;
 using System.Collections;
-using System.Collections.Generic;
 using System.Drawing;
 using System.Reflection;
-using System.Reflection.Emit;
 using System.Runtime.InteropServices;
 using System.Windows.Forms;
 using DevComponents.AdvTree;
@@ -63,11 +79,20 @@ namespace WzComparerR2
         internal static extern int SetWindowTheme(IntPtr hwnd, string pszSubAppName, string pszSubIdList);
     }
 
-    [HarmonyPatch(typeof(AdvTree))]
     internal class AdvTreePatch
     {
+        // Patch the small helper directly. Transpiling AdvTree.OnMouseDown causes
+        // Harmony to overflow the stack while reading its large obfuscated body
+        // on .NET 10, before the application's main window can be created.
+        [HarmonyPatch(typeof(AdvTree), "ٹ"), HarmonyPrefix]
+        public static bool Prefix(AdvTree __instance, Node __0, MouseEventArgs __1, Point __2)
+        {
+            HandleMouseDown(__instance, __0, __1, __2);
+            return false;
+        }
+
         // this function is decompiled by ilspy
-        public static void ٹ(AdvTree __instance, Node _0652, MouseEventArgs ؾ, Point _٧)
+        private static void HandleMouseDown(AdvTree __instance, Node _0652, MouseEventArgs ؾ, Point _٧)
         {
             #region private members
             var GetLayoutPosition = AccessTools.MethodDelegate<Func<MouseEventArgs, Point>>(
@@ -347,27 +372,9 @@ namespace WzComparerR2
             #endregion
         }
 
-        [HarmonyPatch("OnMouseDown"), HarmonyTranspiler]
-        public static IEnumerable<CodeInstruction> OnMouseDown(IEnumerable<CodeInstruction> instructions)
-        {
-            List<CodeInstruction> modifiedIL = new();
-            var searchMethodInfo = AccessTools.Method(typeof(AdvTree), "ٹ");
-            foreach (var instruction in instructions)
-            {
-                if (instruction.Calls(searchMethodInfo))
-                {
-                    var replaceMethodInfo = AccessTools.Method(typeof(AdvTreePatch), "ٹ");
-                    var inst = new CodeInstruction(OpCodes.Call, replaceMethodInfo);
-                    modifiedIL.Add(inst);
-                }
-                else
-                {
-                    modifiedIL.Add(instruction);
-                }
-            }
-            return modifiedIL;
-        }
     }
 }
+
+#endif
 
 #endif

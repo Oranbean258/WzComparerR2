@@ -45,6 +45,14 @@ namespace WzComparerR2.WzLib
 
         public Wz_Node OwnerNode { get; set; }
 
+        /// <summary>
+        /// Gets whether the image node tree has already been extracted.
+        /// </summary>
+        public bool IsExtracted
+        {
+            get { return this.extr; }
+        }
+
         public bool IsChecksumChecked
         {
             get { return this.chec; }

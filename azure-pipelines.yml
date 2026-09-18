@@ -17,10 +17,10 @@ variables:
   outputDir_netfx_anycpu: 'WzComparerR2/bin/release/net462'
   outputDir_netfx_x86: 'WzComparerR2/bin/x86/release/net462'
   outputDir_net6_anycpu: 'WzComparerR2/bin/release/net6.0-windows'
-  outputDir_net8_anycpu: 'WzComparerR2/bin/release/net8.0-windows'
+  outputDir_net10_anycpu: 'WzComparerR2/bin/release/net10.0-windows'
   outputFileName_netfx: 'WcR2_With_Plugins_$(Build.BuildNumber)'
   outputFileName_net6: 'WcR2_With_Plugins_net6_$(Build.BuildNumber)'
-  outputFileName_net8: 'WcR2_With_Plugins_net8_$(Build.BuildNumber)'
+  outputFileName_net10: 'WcR2_With_Plugins_net10_$(Build.BuildNumber)'
   isMain: $[eq(variables['Build.SourceBranch'], 'refs/heads/master')]
   accountName: 'wcr2publish'
   containerName: 'ci-build'
@@ -74,9 +74,9 @@ steps:
       del "$(outputDir_net6_anycpu)\*.pdb"
       move "$(outputDir_net6_anycpu)\Lib\WzComparerR2.dll" "$(outputDir_net6_anycpu)"
 
-      move "$(outputDir_net8_anycpu)\*.dll" "$(outputDir_net8_anycpu)\Lib"
-      del "$(outputDir_net8_anycpu)\*.pdb"
-      move "$(outputDir_net8_anycpu)\Lib\WzComparerR2.dll" "$(outputDir_net8_anycpu)"
+      move "$(outputDir_net10_anycpu)\*.dll" "$(outputDir_net10_anycpu)\Lib"
+      del "$(outputDir_net10_anycpu)\*.pdb"
+      move "$(outputDir_net10_anycpu)\Lib\WzComparerR2.dll" "$(outputDir_net10_anycpu)"
     failOnStderr: true
 
 - task: ArchiveFiles@2
@@ -98,12 +98,12 @@ steps:
     replaceExistingArchive: true
 
 - task: ArchiveFiles@2
-  displayName: Compress net8 release
+  displayName: Compress net10 release
   inputs:
-    rootFolderOrFile: '$(outputDir_net8_anycpu)'
+    rootFolderOrFile: '$(outputDir_net10_anycpu)'
     includeRootFolder: false
     archiveType: 'zip'
-    archiveFile: '$(Build.ArtifactStagingDirectory)/$(outputFileName_net8).zip'
+    archiveFile: '$(Build.ArtifactStagingDirectory)/$(outputFileName_net10).zip'
     replaceExistingArchive: true
 
 - task: AzureCLI@2
@@ -123,8 +123,8 @@ steps:
           "outputVariableName"="sasurl_net6"
         }
         @{
-          "srcFile"="$(outputFileName_net8).zip"
-          "outputVariableName"="sasurl_net8"
+          "srcFile"="$(outputFileName_net10).zip"
+          "outputVariableName"="sasurl_net10"
         }
       )
       
@@ -182,6 +182,6 @@ steps:
     releaseNotesSource: 'inline'
     releaseNotesInline: |
       Automation build from azure-pipeline.
-      Mirror: [[WcR2.netfx.zip]($(sasurl_netfx))] | [[WcR2.net6.zip]($(sasurl_net6))] | [[WcR2.net8.zip]($(sasurl_net8))]
+      Mirror: [[WcR2.netfx.zip]($(sasurl_netfx))] | [[WcR2.net6.zip]($(sasurl_net6))] | [[WcR2.net10.zip]($(sasurl_net10))]
     isPreRelease: false
     addChangeLog: false

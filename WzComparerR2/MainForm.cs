@@ -1854,6 +1854,102 @@ namespace WzComparerR2
                 }
             }
         }
+
+        private async void tsmi1BatchDumpAsXml_Click(object sender, EventArgs e)
+        {
+            Wz_Node selectedNode = advTree1.SelectedNode?.AsWzNode();
+            if (selectedNode == null)
+            {
+                MessageBoxEx.Show("没有选中用于批量导出的WZ节点。");
+                return;
+            }
+
+            IReadOnlyList<BatchXmlDumpItem> items = BatchXmlDumper.CollectItems(selectedNode);
+            if (items.Count == 0)
+            {
+                MessageBoxEx.Show("选中的WZ节点下没有可导出的img。");
+                return;
+            }
+
+            using (var dlg = new FolderBrowserDialog())
+            {
+                dlg.Description = "请选择批量XML输出文件夹（选中的WZ节点将映射到此目录）";
+                if (dlg.ShowDialog() != DialogResult.OK)
+                {
+                    return;
+                }
+
+                string outputDirectory = dlg.SelectedPath;
+                BatchXmlDumpResult result = null;
+                IProgress<BatchXmlDumpProgress> progress = new Progress<BatchXmlDumpProgress>(value =>
+                {
+                    labelItemStatus.Text = string.Format(
+                        "正在批量导出XML ({0}/{1})：{2}",
+                        value.Completed,
+                        value.Total,
+                        value.RelativePath);
+                });
+
+                this.Enabled = false;
+                try
+                {
+                    labelItemStatus.Text = string.Format(
+                        "开始批量导出 {0} 个img，使用 {1} 个并发任务...",
+                        items.Count,
+                        BatchXmlDumper.DefaultMaxDegreeOfParallelism);
+                    result = await Task.Run(() => BatchXmlDumper.Dump(
+                        items,
+                        outputDirectory,
+                        BatchXmlDumper.DefaultMaxDegreeOfParallelism,
+                        value => progress.Report(value),
+                        CancellationToken.None));
+                }
+                catch (Exception ex)
+                {
+                    MessageBoxEx.Show(ex.ToString(), "批量导出XML失败");
+                    labelItemStatus.Text = "批量导出XML失败：" + ex.Message;
+                    return;
+                }
+                finally
+                {
+                    this.Enabled = true;
+                    this.Activate();
+                }
+
+                int failed = result.Errors.Count;
+                labelItemStatus.Text = string.Format(
+                    "批量导出XML完成：成功 {0}/{1}，失败 {2}。",
+                    result.Succeeded,
+                    result.Total,
+                    failed);
+
+                if (failed == 0)
+                {
+                    MessageBoxEx.Show(
+                        string.Format("批量导出完成，共导出 {0} 个XML文件。", result.Succeeded),
+                        "Batch Dump as XML");
+                }
+                else
+                {
+                    string errorDetails = string.Join(
+                        Environment.NewLine,
+                        result.Errors.Take(10).Select(error =>
+                            error.RelativePath + "：" + error.Exception.Message));
+                    if (failed > 10)
+                    {
+                        errorDetails += Environment.NewLine + string.Format("……另有 {0} 个错误。", failed - 10);
+                    }
+                    MessageBoxEx.Show(
+                        string.Format(
+                            "批量导出完成：成功 {0}/{1}，失败 {2}。\r\n\r\n{3}",
+                            result.Succeeded,
+                            result.Total,
+                            failed,
+                            errorDetails),
+                        "Batch Dump as XML");
+                }
+            }
+        }
         #endregion
 
         #region Tools菜单事件和方法

@@ -1,6 +1,5 @@
 ﻿using System;
 using System.Collections.Generic;
-using System.Linq;
 using System.Text;
 using System.Configuration;
 
@@ -46,9 +45,14 @@ namespace WzComparerR2.Config
 
         public int IndexOf(T item)
         {
-            var elem = this.OfType<ItemElement>().FirstOrDefault(e => object.Equals(e.Value, item));
-            int index = elem == null ? -1 : base.BaseIndexOf(elem);
-            return index;
+            for (int i = 0; i < Count; i++)
+            {
+                if (object.Equals(((ItemElement)base.BaseGet(i)).Value, item))
+                {
+                    return i;
+                }
+            }
+            return -1;
         }
 
         public void Clear()
@@ -68,7 +72,10 @@ namespace WzComparerR2.Config
 
         public new IEnumerator<T> GetEnumerator()
         {
-            return this.OfType<ItemElement>().Select(elem => elem.Value).GetEnumerator();
+            for (int i = 0; i < Count; i++)
+            {
+                yield return ((ItemElement)base.BaseGet(i)).Value;
+            }
         }
 
         protected override string ElementName

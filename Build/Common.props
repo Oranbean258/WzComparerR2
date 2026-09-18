@@ -14,8 +14,8 @@
     <RunAnalyzers>false</RunAnalyzers>
   </PropertyGroup>
   
-  <!-- net6 -->
-  <PropertyGroup Condition="$([System.Text.RegularExpressions.Regex]::IsMatch($(TargetFramework), '^net8'))">
+  <!-- net10 -->
+  <PropertyGroup Condition="$([System.Text.RegularExpressions.Regex]::IsMatch($(TargetFramework), '^net10'))">
     <ImplicitUsings>disable</ImplicitUsings>
     <NoWarn>CA1416</NoWarn>
     <DotnetEdition>core</DotnetEdition>

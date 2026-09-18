@@ -1,7 +1,7 @@
 ﻿<Project Sdk="Microsoft.NET.Sdk">
   <PropertyGroup>
     <OutputType>WinExe</OutputType>
-    <TargetFrameworks>net462;net6.0-windows;net8.0-windows</TargetFrameworks>
+    <TargetFrameworks>net462;net6.0-windows;net10.0-windows</TargetFrameworks>
     <UseWindowsForms>true</UseWindowsForms>
     <AssemblyName>WzComparerR2</AssemblyName>
     <RootNamespace>WzComparerR2</RootNamespace>
@@ -23,7 +23,8 @@
   </PropertyGroup>
   <ItemGroup Condition="$(DotnetEdition) == 'core'">
     <!-- patching dotnetbar on net6 -->
-    <PackageReference Include="Lib.Harmony" Version="2.3.3" />
+    <PackageReference Include="Lib.Harmony" Version="2.4.2" Condition="'$(TargetFramework)' == 'net6.0-windows'" />
+    <PackageReference Include="Mono.Cecil" Version="0.11.6" PrivateAssets="all" GeneratePathProperty="true" Condition="'$(TargetFramework)' == 'net10.0-windows'" />
     <PackageReference Include="System.Text.Json" Version="8.0.5" />
     <!-- upgrade indirect dependency of SharpDX to prevent too many runtime libraries -->
     <PackageReference Include="Microsoft.NETCore.App" Version="2.1.30" />
@@ -98,5 +99,9 @@
     <Exec Command="xcopy &quot;$(ProjectDir)..\References\x86\*&quot; &quot;$(TargetDir)Lib\x86&quot; /Y /I" />
     <Exec Command="xcopy &quot;$(ProjectDir)..\References\x64\*&quot; &quot;$(TargetDir)Lib\x64&quot; /Y /I" />
     <Exec Command="xcopy &quot;$(ProjectDir)..\References\ARM64\*&quot; &quot;$(TargetDir)Lib\ARM64&quot; /Y /I" />
+  </Target>
+  <Target Name="PatchDotNetBarForNet10" AfterTargets="PostBuild" Condition="'$(TargetFramework)' == 'net10.0-windows' and $([MSBuild]::IsOSPlatform('Windows'))">
+    <Copy SourceFiles="$(ProjectDir)..\References\DevComponents.DotNetBar2.dll" DestinationFiles="$(TargetDir)DevComponents.DotNetBar2.dll" />
+    <Exec Command="powershell.exe -NoProfile -ExecutionPolicy Bypass -File &quot;$(ProjectDir)..\Build\Patch-DotNetBar.ps1&quot; -AssemblyPath &quot;$(TargetDir)DevComponents.DotNetBar2.dll&quot; -CecilPath &quot;$(PkgMono_Cecil)\lib\net40\Mono.Cecil.dll&quot;" />
   </Target>
 </Project>

@@ -228,6 +228,7 @@
             this.toolStripMenuItem3 = new System.Windows.Forms.ToolStripSeparator();
             this.tsmi1Export = new System.Windows.Forms.ToolStripMenuItem();
             this.tsmi1DumpAsXml = new System.Windows.Forms.ToolStripMenuItem();
+            this.tsmi1BatchDumpAsXml = new System.Windows.Forms.ToolStripMenuItem();
             this.nodeConnector1 = new DevComponents.AdvTree.NodeConnector();
             this.elementStyle1 = new DevComponents.DotNetBar.ElementStyle();
             this.listViewExString = new DevComponents.DotNetBar.Controls.ListViewEx();
@@ -2698,9 +2699,10 @@
             this.tsmi1Sort,
             this.toolStripMenuItem3,
             this.tsmi1Export,
-            this.tsmi1DumpAsXml});
+            this.tsmi1DumpAsXml,
+            this.tsmi1BatchDumpAsXml});
             this.contextMenuStrip1.Name = "contextMenuStrip1";
-            this.contextMenuStrip1.Size = new System.Drawing.Size(155, 76);
+            this.contextMenuStrip1.Size = new System.Drawing.Size(186, 98);
             // 
             // tsmi1Sort
             // 
@@ -2727,6 +2729,13 @@
             this.tsmi1DumpAsXml.Size = new System.Drawing.Size(154, 22);
             this.tsmi1DumpAsXml.Text = "&Dump as Xml";
             this.tsmi1DumpAsXml.Click += new System.EventHandler(this.tsmi1DumpAsXml_Click);
+            //
+            // tsmi1BatchDumpAsXml
+            //
+            this.tsmi1BatchDumpAsXml.Name = "tsmi1BatchDumpAsXml";
+            this.tsmi1BatchDumpAsXml.Size = new System.Drawing.Size(185, 22);
+            this.tsmi1BatchDumpAsXml.Text = "&Batch Dump as XML";
+            this.tsmi1BatchDumpAsXml.Click += new System.EventHandler(this.tsmi1BatchDumpAsXml_Click);
             // 
             // elementStyle1
             // 
@@ -3260,6 +3269,7 @@
         private DevComponents.DotNetBar.ComboBoxItem cmbItemAniNames;
         private DevComponents.DotNetBar.ButtonItem buttonItemUpdate;
         private System.Windows.Forms.ToolStripMenuItem tsmi1DumpAsXml;
+        private System.Windows.Forms.ToolStripMenuItem tsmi1BatchDumpAsXml;
         private DevComponents.Editors.ComboItem comboItem18;
         private DevComponents.DotNetBar.Controls.CheckBoxX chkResolvePngLink;
         private DevComponents.DotNetBar.ComboBoxItem cmbItemSkins;
