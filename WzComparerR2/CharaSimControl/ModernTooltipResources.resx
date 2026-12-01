@@ -20,9 +20,6 @@
   <data name="UIToolTipNew_img_Item_Common_ItemIcon_base_custom" type="System.Resources.ResXFileRef, System.Windows.Forms">
     <value>ModernTooltipAssets\UIToolTipNew.img.Item.Common.ItemIcon.base.custom.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
   </data>
-  <data name="UIToolTipNew_img_Item_Common_ItemIcon_shade" type="System.Resources.ResXFileRef, System.Windows.Forms">
-    <value>ModernTooltipAssets\UIToolTipNew.img.Item.Common.ItemIcon.shade.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
-  </data>
   <data name="UIToolTipNew_img_Item_Common_frame_fixed_btm" type="System.Resources.ResXFileRef, System.Windows.Forms">
     <value>ModernTooltipAssets\UIToolTipNew.img.Item.Common.frame.fixed.btm.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
   </data>
@@ -83,6 +80,9 @@
   <data name="UIToolTipNew_img_Item_Equip_frame_set_top" type="System.Resources.ResXFileRef, System.Windows.Forms">
     <value>ModernTooltipAssets\UIToolTipNew.img.Item.Equip.frame.set.top.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
   </data>
+  <data name="UIToolTipNew_img_Item_Equip_imgFont_atkPow_plus_0" type="System.Resources.ResXFileRef, System.Windows.Forms">
+    <value>ModernTooltipAssets\UIToolTipNew.img.Item.Equip.imgFont.atkPow.plus.0.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
+  </data>
   <data name="UIToolTipNew_img_Item_Equip_textIcon_potential_detail_epic" type="System.Resources.ResXFileRef, System.Windows.Forms">
     <value>ModernTooltipAssets\UIToolTipNew.img.Item.Equip.textIcon.potential.detail.epic.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
   </data>
@@ -109,6 +109,13 @@
   </data>
   <data name="UIToolTipNew_img_Item_Equip_textIcon_potential_title_unique" type="System.Resources.ResXFileRef, System.Windows.Forms">
     <value>ModernTooltipAssets\UIToolTipNew.img.Item.Equip.textIcon.potential.title.unique.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
+  </data>
+  <!-- The rightmost nine columns of the fork's set-guide image contain only the lock. -->
+  <data name="UIToolTipNew_img_Item_Equip_textIcon_set_guide_lock" type="System.Resources.ResXFileRef, System.Windows.Forms">
+    <value>ModernTooltipAssets\UIToolTipNew.img.Item.Equip.textIcon.set.guide.lock.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
+  </data>
+  <data name="UIToolTipNew_img_Item_Equip_textIcon_set_normal" type="System.Resources.ResXFileRef, System.Windows.Forms">
+    <value>ModernTooltipAssets\UIToolTipNew.img.Item.Equip.textIcon.set.normal.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
   </data>
   <data name="UIToolTipNew_img_Item_Equip_textIcon_soulWeapon_normal" type="System.Resources.ResXFileRef, System.Windows.Forms">
     <value>ModernTooltipAssets\UIToolTipNew.img.Item.Equip.textIcon.soulWeapon.normal.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>

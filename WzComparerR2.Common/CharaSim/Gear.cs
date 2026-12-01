@@ -22,6 +22,7 @@ namespace WzComparerR2.CharaSim
         }
         public GearGrade Grade { get; set; }
         public GearGrade AdditionGrade { get; set; }
+        public Wz_File SourceWzFile { get; private set; }
         public GearType type;
         public GearState State { get; set; }
 
@@ -545,6 +546,7 @@ namespace WzComparerR2.CharaSim
             }
             Gear gear = new Gear();
             gear.ItemID = gearID;
+            gear.SourceWzFile = node.GetNodeWzFile();
             gear.type = Gear.GetGearType(gear.ItemID);
             Wz_Node infoNode = node.FindNodeByPath("info");
 

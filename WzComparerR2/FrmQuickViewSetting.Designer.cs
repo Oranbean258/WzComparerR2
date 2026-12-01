@@ -58,6 +58,7 @@
             this.checkBoxX5 = new DevComponents.DotNetBar.Controls.CheckBoxX();
             this.superTabItem3 = new DevComponents.DotNetBar.SuperTabItem();
             this.superTabControlPanel2 = new DevComponents.DotNetBar.SuperTabControlPanel();
+            this.checkBoxShowGearLimitBreak = new DevComponents.DotNetBar.Controls.CheckBoxX();
             this.checkBoxX6 = new DevComponents.DotNetBar.Controls.CheckBoxX();
             this.checkBoxX4 = new DevComponents.DotNetBar.Controls.CheckBoxX();
             this.checkBoxX3 = new DevComponents.DotNetBar.Controls.CheckBoxX();
@@ -439,6 +440,7 @@
             // 
             // superTabControlPanel2
             // 
+            this.superTabControlPanel2.Controls.Add(this.checkBoxShowGearLimitBreak);
             this.superTabControlPanel2.Controls.Add(this.checkBoxX11);
             this.superTabControlPanel2.Controls.Add(this.checkBoxX6);
             this.superTabControlPanel2.Controls.Add(this.checkBoxX4);
@@ -449,7 +451,20 @@
             this.superTabControlPanel2.Size = new System.Drawing.Size(242, 231);
             this.superTabControlPanel2.TabIndex = 0;
             this.superTabControlPanel2.TabItem = this.superTabItem2;
-            // 
+            //
+            // checkBoxShowGearLimitBreak
+            //
+            this.checkBoxShowGearLimitBreak.AutoSize = true;
+            this.checkBoxShowGearLimitBreak.BackColor = System.Drawing.Color.Transparent;
+            this.checkBoxShowGearLimitBreak.BackgroundStyle.CornerType = DevComponents.DotNetBar.eCornerType.Square;
+            this.checkBoxShowGearLimitBreak.Checked = true;
+            this.checkBoxShowGearLimitBreak.Location = new System.Drawing.Point(13, 108);
+            this.checkBoxShowGearLimitBreak.Name = "checkBoxShowGearLimitBreak";
+            this.checkBoxShowGearLimitBreak.Size = new System.Drawing.Size(149, 18);
+            this.checkBoxShowGearLimitBreak.Style = DevComponents.DotNetBar.eDotNetBarStyle.StyleManagerControlled;
+            this.checkBoxShowGearLimitBreak.TabIndex = 5;
+            this.checkBoxShowGearLimitBreak.Text = "显示伤害突破上限";
+            //
             // checkBoxX6
             // 
             this.checkBoxX6.AutoSize = true;
@@ -797,6 +812,7 @@
         private DevComponents.DotNetBar.SuperTabControlPanel superTabControlPanel3;
         private DevComponents.DotNetBar.SuperTabItem superTabItem3;
         private DevComponents.DotNetBar.SuperTabControlPanel superTabControlPanel2;
+        private DevComponents.DotNetBar.Controls.CheckBoxX checkBoxShowGearLimitBreak;
         private DevComponents.DotNetBar.SuperTabItem superTabItem2;
         private DevComponents.DotNetBar.LabelX labelX1;
         private DevComponents.DotNetBar.Controls.ComboBoxEx comboBoxEx1;

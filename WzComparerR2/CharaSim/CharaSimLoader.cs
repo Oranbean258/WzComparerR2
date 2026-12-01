@@ -1,5 +1,7 @@
 ﻿using System;
 using System.Collections.Generic;
+using System.Globalization;
+using System.Runtime.CompilerServices;
 using System.Text;
 using System.Drawing;
 using WzComparerR2.WzLib;
@@ -9,6 +11,13 @@ namespace WzComparerR2.CharaSim
 {
     public static class CharaSimLoader
     {
+        private const string SetItemPath = "Etc/SetItemInfo.img";
+        private const string ItemOptionPath = "Item/ItemOption.img";
+        private const string WeaponQuestPath = "UI/UIWeaponQuest.img";
+        private static readonly ConditionalWeakTable<Wz_Node, Dictionary<int, int>> destinyWeaponPhases = new();
+        private static Wz_Node loadedSetItemTable;
+        private static Wz_Node loadedItemOptionTable;
+
         static CharaSimLoader()
         {
             LoadedSetItems = new Dictionary<int, SetItem>();
@@ -22,29 +31,49 @@ namespace WzComparerR2.CharaSim
         {
             if (LoadedSetItems.Count == 0)
             {
-                LoadSetItems();
+                LoadSetItemsIfEmpty(null, null);
             }
+        }
+
+        internal static void LoadSetItemsIfEmpty(Wz_File sourceWzFile, int? setItemID)
+        {
+            LoadSetItems(sourceWzFile, setItemID, forceReload: false);
         }
 
         public static void LoadSetItems()
         {
-            //搜索setItemInfo.img
-            Wz_Node etcWz = PluginManager.FindWz(Wz_Type.Etc);
-            if (etcWz == null)
-                return;
-            Wz_Node setItemNode = etcWz.FindNodeByPath("SetItemInfo.img", true);
+            LoadSetItems(null, null, forceReload: true);
+        }
+
+        private static void LoadSetItems(Wz_File sourceWzFile, int? setItemID, bool forceReload)
+        {
+            var setItemNode = FindSetItemTable(sourceWzFile, setItemID);
+            bool useSource = sourceWzFile != null && setItemNode != null;
+            if (sourceWzFile != null && setItemNode == null)
+            {
+                // Character.wz and Etc.wz may have been opened separately.
+                setItemNode = FindSetItemTable(null, setItemID);
+            }
             if (setItemNode == null)
+            {
+                ClearSetItems();
                 return;
+            }
 
-            //搜索ItemOption.img
-            Wz_Node itemWz = PluginManager.FindWz(Wz_Type.Item);
-            if (itemWz == null)
-                return;
-            Wz_Node optionNode = itemWz.FindNodeByPath("ItemOption.img", true);
-            if (optionNode == null)
-                return;
+            var optionFile = useSource ? sourceWzFile : setItemNode.GetNodeWzFile();
+            var optionNode = PluginManager.FindWz(ItemOptionPath, optionFile);
+            if (!useSource && optionFile != null && optionNode == null)
+            {
+                optionNode = PluginManager.FindWz(ItemOptionPath);
+            }
 
-            LoadedSetItems.Clear();
+            if (!forceReload && LoadedSetItems.Count > 0 &&
+                ReferenceEquals(setItemNode, loadedSetItemTable) && ReferenceEquals(optionNode, loadedItemOptionTable))
+            {
+                return;
+            }
+
+            var sets = new Dictionary<int, SetItem>();
             foreach (Wz_Node node in setItemNode.Nodes)
             {
                 int setItemIndex;
@@ -52,7 +81,78 @@ namespace WzComparerR2.CharaSim
                 {
                     SetItem setItem = SetItem.CreateFromNode(node, optionNode);
                     if (setItem != null)
-                        LoadedSetItems[setItemIndex] = setItem;
+                        sets[setItemIndex] = setItem;
+                }
+            }
+
+            LoadedSetItems.Clear();
+            foreach (var set in sets)
+            {
+                LoadedSetItems.Add(set.Key, set.Value);
+            }
+            loadedSetItemTable = setItemNode;
+            loadedItemOptionTable = optionNode;
+        }
+
+        private static Wz_Node FindSetItemTable(Wz_File sourceWzFile, int? setItemID)
+        {
+            var table = PluginManager.FindWz(SetItemPath, sourceWzFile);
+            if (setItemID is int id && table?.Nodes[id.ToString(CultureInfo.InvariantCulture)] == null)
+            {
+                // Search the complete path so another split file can supply the requested set.
+                var set = PluginManager.FindWz(FormattableString.Invariant($"{SetItemPath}/{id}"), sourceWzFile);
+                return set?.ParentNode ?? table;
+            }
+            return table;
+        }
+
+        internal static void ClearSetItems()
+        {
+            LoadedSetItems.Clear();
+            loadedSetItemTable = null;
+            loadedItemOptionTable = null;
+        }
+
+        internal static int GetDestinyWeaponPhase(int itemID, Wz_File sourceWzFile = null)
+        {
+            var quest = PluginManager.FindWz(WeaponQuestPath, sourceWzFile);
+            if (quest == null && sourceWzFile != null)
+            {
+                quest = PluginManager.FindWz(WeaponQuestPath);
+            }
+            if (quest == null)
+            {
+                return 0;
+            }
+
+            var phases = destinyWeaponPhases.GetValue(quest, ReadDestinyWeaponPhases);
+            return phases.TryGetValue(itemID, out int phase) ? phase : 0;
+        }
+
+        private static Dictionary<int, int> ReadDestinyWeaponPhases(Wz_Node quest)
+        {
+            var phases = new Dictionary<int, int>
+            {
+                [1562011] = 1, [1572011] = 1,
+                [1562012] = 2, [1572012] = 2,
+            };
+            AddDestinyWeapons(quest.FindNodeByPath(@"DestinyWeaponQuest\rewardList\3"), 1, phases);
+            AddDestinyWeapons(quest.FindNodeByPath(@"DestinySecondWeaponQuest\rewardList\3"), 2, phases);
+            return phases;
+        }
+
+        private static void AddDestinyWeapons(Wz_Node rewards, int phase, Dictionary<int, int> phases)
+        {
+            if (rewards == null)
+                return;
+
+            foreach (var job in rewards.Nodes)
+            {
+                foreach (var reward in job.Nodes)
+                {
+                    int itemID = reward.GetValueEx(0);
+                    if (itemID > 0)
+                        phases[itemID] = phase;
                 }
             }
         }
@@ -86,7 +186,7 @@ namespace WzComparerR2.CharaSim
 
         public static void ClearAll()
         {
-            LoadedSetItems.Clear();
+            ClearSetItems();
             LoadedExclusiveEquips.Clear();
         }
 

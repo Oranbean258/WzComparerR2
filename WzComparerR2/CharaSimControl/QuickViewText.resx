@@ -4,14 +4,12 @@
   <resheader name="version"><value>2.0</value></resheader>
   <resheader name="reader"><value>System.Resources.ResXResourceReader, System.Windows.Forms</value></resheader>
   <resheader name="writer"><value>System.Resources.ResXResourceWriter, System.Windows.Forms</value></resheader>
-  <data name="SetBadge" xml:space="preserve"><value>套装</value></data>
   <data name="SetGenericGear" xml:space="preserve"><value>装备</value></data>
   <data name="SetPet" xml:space="preserve"><value>宠物</value></data>
   <data name="SetUnknownPart" xml:space="preserve"><value>（无）</value></data>
   <data name="SetUnequipped" xml:space="preserve"><value>未穿戴</value></data>
   <data name="SetMale" xml:space="preserve"><value>{0}（男）</value></data>
   <data name="SetFemale" xml:space="preserve"><value>{0}（女）</value></data>
-  <data name="SetEffectHeading" xml:space="preserve"><value>{0}套装效果</value></data>
   <data name="SetWorldEffectHeading" xml:space="preserve"><value>服务器内重复装备效果（{0} / {1}）</value></data>
   <data name="SetSkillEffect" xml:space="preserve"><value>可以使用&lt;{0}&gt;技能</value></data>
   <data name="SetTimeEffect" xml:space="preserve"><value>{0}小时后</value></data>
@@ -44,7 +42,7 @@
   <data name="ItemMagicExpiration" xml:space="preserve"><value>魔法时间：至 {0:yyyy年M月d日 HH时}</value></data>
   <data name="GearAdditionalPotential" xml:space="preserve"><value>附加潜能</value></data>
   <data name="GearAttackSpeed" xml:space="preserve"><value>攻击速度</value></data>
-  <data name="GearAttackSpeedStage" xml:space="preserve"><value>第 {0} 阶段</value></data>
+  <data name="GearAttackSpeedStage" xml:space="preserve"><value>{0}阶段</value></data>
   <data name="GearAttackSpeedValue" xml:space="preserve"><value>{0}（{1}）</value></data>
   <data name="GearBonusStatUnavailable" xml:space="preserve"><value>无法设置或重设额外属性</value></data>
   <data name="GearCategoryAccessory" xml:space="preserve"><value>饰品</value></data>
@@ -87,7 +85,7 @@
   <data name="GearPotentialRare" xml:space="preserve"><value>B级</value></data>
   <data name="GearPotentialUnique" xml:space="preserve"><value>S级</value></data>
   <data name="GearRank" xml:space="preserve"><value>等级</value></data>
-  <data name="GearReducedLevel" xml:space="preserve"><value>{0}（{1} − {2}）</value></data>
+  <data name="GearReducedLevel" xml:space="preserve"><value>Lv. {0}（{1} − {2}）</value></data>
   <data name="GearRequiredDexterity" xml:space="preserve"><value>需求敏捷</value></data>
   <data name="GearRequiredFame" xml:space="preserve"><value>需求人气</value></data>
   <data name="GearRequiredGender" xml:space="preserve"><value>穿戴性别</value></data>
@@ -126,4 +124,61 @@
   <data name="GearSoulWeaponRequired" xml:space="preserve"><value>灵魂：需要转换为灵魂武器</value></data>
   <data name="GearPetStatTransferBlocked" xml:space="preserve"><value>无法使用宠物装备能力值转移卷轴。</value></data>
   <data name="GearAppearanceChangeBlocked" xml:space="preserve"><value>无法更改外观。</value></data>
+  <data name="SetModernEffectHeading" xml:space="preserve"><value>{0}件套效果</value></data>
+  <data name="SetEffectCombinedStats" xml:space="preserve"><value>{0}, {1}</value></data>
+  <data name="SetEffectStatValue" xml:space="preserve"><value>{0}  {1}</value></data>
+  <data name="SetEffectPercentValue" xml:space="preserve"><value>{0}  {1}%</value></data>
+  <data name="SetEffectStrength" xml:space="preserve"><value>力量</value></data>
+  <data name="SetEffectDexterity" xml:space="preserve"><value>敏捷</value></data>
+  <data name="SetEffectIntelligence" xml:space="preserve"><value>智力</value></data>
+  <data name="SetEffectLuck" xml:space="preserve"><value>运气</value></data>
+  <data name="SetEffectAllStat" xml:space="preserve"><value>全属性</value></data>
+  <data name="SetEffectHpMp" xml:space="preserve"><value>最大HP/最大MP</value></data>
+  <data name="SetEffectHp" xml:space="preserve"><value>最大 HP</value></data>
+  <data name="SetEffectMp" xml:space="preserve"><value>最大 MP</value></data>
+  <data name="SetEffectDf" xml:space="preserve"><value>最大 DF</value></data>
+  <data name="SetEffectArcaneForce" xml:space="preserve"><value>神秘之力</value></data>
+  <data name="SetEffectSacredForce" xml:space="preserve"><value>原初之力</value></data>
+  <data name="SetEffectAttackMagic" xml:space="preserve"><value>攻击力 / 魔力</value></data>
+  <data name="SetEffectAttack" xml:space="preserve"><value>攻击力</value></data>
+  <data name="SetEffectMagic" xml:space="preserve"><value>魔力</value></data>
+  <data name="SetEffectDefense" xml:space="preserve"><value>防御力</value></data>
+  <data name="SetEffectMagicDefense" xml:space="preserve"><value>魔法防御力</value></data>
+  <data name="SetEffectAccuracyAvoidability" xml:space="preserve"><value>命中值 / 回避值</value></data>
+  <data name="SetEffectAccuracy" xml:space="preserve"><value>命中值</value></data>
+  <data name="SetEffectAvoidability" xml:space="preserve"><value>回避值</value></data>
+  <data name="SetEffectSpeed" xml:space="preserve"><value>移动速度</value></data>
+  <data name="SetEffectJump" xml:space="preserve"><value>跳跃力</value></data>
+  <data name="SetEffectCraft" xml:space="preserve"><value>手技</value></data>
+  <data name="SetEffectPvpAttack" xml:space="preserve"><value>大乱斗追加攻击力</value></data>
+  <data name="SetEffectDamage" xml:space="preserve"><value>总伤害</value></data>
+  <data name="SetEffectBossDamage" xml:space="preserve"><value>首领怪物伤害</value></data>
+  <data name="SetEffectIgnoreDefense" xml:space="preserve"><value>无视怪物防御率</value></data>
+  <data name="SetEffectNormalDamage" xml:space="preserve"><value>普通怪物伤害</value></data>
+  <data name="SetEffectPartyExp" xml:space="preserve"><value>组队任务经验值</value></data>
+  <data name="SetEffectExp" xml:space="preserve"><value>经验值</value></data>
+  <data name="SetEffectCriticalChance" xml:space="preserve"><value>暴击率</value></data>
+  <data name="SetEffectCriticalDamage" xml:space="preserve"><value>暴击伤害</value></data>
+  <data name="GearGenderedName" xml:space="preserve"><value>{0}（{1}）</value></data>
+  <data name="GearRoyalRed" xml:space="preserve"><value>红色标签</value></data>
+  <data name="GearRoyalBlack" xml:space="preserve"><value>黑色标签</value></data>
+  <data name="GearBrandLabel" xml:space="preserve"><value>{0} 标签</value></data>
+  <data name="GearShareOnce" xml:space="preserve"><value>账号内可转移一次</value></data>
+  <data name="GearLevelValue" xml:space="preserve"><value>Lv. {0}</value></data>
+  <data name="GearBossDamage" xml:space="preserve"><value>首领怪物伤害</value></data>
+  <data name="GearIgnoreDefense" xml:space="preserve"><value>无视怪物防御率</value></data>
+  <data name="GearNormalMonsterDamage" xml:space="preserve"><value>普通怪物伤害</value></data>
+  <data name="GearLimitBreak" xml:space="preserve"><value>伤害上限突破量 {0}</value></data>
+  <data name="GearDamageCapHundredMillions" xml:space="preserve"><value>{0}亿</value></data>
+  <data name="GearDamageCapTenThousands" xml:space="preserve"><value>{0}万</value></data>
+  <data name="GearEnhanceStarForce" xml:space="preserve"><value>星之力</value></data>
+  <data name="GearEnhanceScroll" xml:space="preserve"><value>卷轴</value></data>
+  <data name="GearEnhanceBonusStats" xml:space="preserve"><value>额外属性</value></data>
+  <data name="GearEnhancementUnavailable" xml:space="preserve"><value>无法进行{0}强化</value></data>
+  <data name="GearEnhancementHelp" xml:space="preserve"><value>可通过 NPC 或采集键查看强化详情</value></data>
+  <data name="GearDestinyInheritance" xml:space="preserve"><value>继承命运武器属性</value></data>
+  <data name="GearGenesisInheritance" xml:space="preserve"><value>继承强化后的创世武器属性</value></data>
+  <data name="GearFixedPotential" xml:space="preserve"><value>{0}（无法继续强化）</value></data>
+  <data name="GearDuplicateOwnershipBlocked" xml:space="preserve"><value>不可重复持有</value></data>
+  <data name="GearDuplicateEquipmentBlocked" xml:space="preserve"><value>不可重复装备</value></data>
 </root>

@@ -541,6 +541,11 @@
             this.comboBoxItemLanguage.Name = "comboBoxItemLanguage";
             this.comboBoxItemLanguage.Text = "comboBoxItem3";
             this.comboBoxItemLanguage.SelectedIndexChanged += new System.EventHandler(this.comboBoxItemLanguage_SelectedIndexChanged);
+            //
+            // comboItem13
+            //
+            this.comboItem13.Text = "默认（宋体）";
+            this.comboItem13.Value = "宋体";
             // 
             // comboItem14
             // 

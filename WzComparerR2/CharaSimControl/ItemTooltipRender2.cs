@@ -42,6 +42,7 @@ namespace WzComparerR2.CharaSimControl
 
         public bool LinkRecipeInfo { get; set; }
         public bool LinkRecipeItem { get; set; }
+        internal bool ShowLinkedGearLimitBreak { get; set; } = true;
         public bool ShowNickTag { get; set; }
         public bool ShowDamageSkin { get; set; }
         public bool ShowDamageSkinID { get; set; }
@@ -633,6 +634,8 @@ namespace WzComparerR2.CharaSimControl
                 TooltipRender defaultRenderer = CreateLinkedGearRenderer();
                 defaultRenderer.StringLinker = this.StringLinker;
                 defaultRenderer.ShowObjectID = false;
+                if (defaultRenderer is GearTooltipRender2 gearRenderer)
+                    gearRenderer.ShowLimitBreak = ShowLinkedGearLimitBreak;
                 renderer = defaultRenderer;
             }
 

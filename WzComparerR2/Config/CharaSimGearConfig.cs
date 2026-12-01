@@ -22,6 +22,13 @@ namespace WzComparerR2.Config
             set { this["showWeaponSpeed"] = value; }
         }
 
+        [ConfigurationProperty("showLimitBreak", DefaultValue = true)]
+        public bool ShowLimitBreak
+        {
+            get { return (bool)this["showLimitBreak"]; }
+            set { this["showLimitBreak"] = value; }
+        }
+
         [ConfigurationProperty("showLevelOrSealed", DefaultValue = true)]
         public bool ShowLevelOrSealed
         {

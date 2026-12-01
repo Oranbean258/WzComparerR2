@@ -10,7 +10,6 @@ namespace WzComparerR2.CharaSimControl
 
         internal static Bitmap UIToolTipNew_img_Item_Common_ItemIcon_base => GetBitmap(nameof(UIToolTipNew_img_Item_Common_ItemIcon_base));
         internal static Bitmap UIToolTipNew_img_Item_Common_ItemIcon_base_custom => GetBitmap(nameof(UIToolTipNew_img_Item_Common_ItemIcon_base_custom));
-        internal static Bitmap UIToolTipNew_img_Item_Common_ItemIcon_shade => GetBitmap(nameof(UIToolTipNew_img_Item_Common_ItemIcon_shade));
         internal static Bitmap UIToolTipNew_img_Item_Common_frame_fixed_btm => GetBitmap(nameof(UIToolTipNew_img_Item_Common_frame_fixed_btm));
         internal static Bitmap UIToolTipNew_img_Item_Common_frame_fixed_line => GetBitmap(nameof(UIToolTipNew_img_Item_Common_frame_fixed_line));
         internal static Bitmap UIToolTipNew_img_Item_Common_frame_fixed_mid => GetBitmap(nameof(UIToolTipNew_img_Item_Common_frame_fixed_mid));
@@ -31,6 +30,7 @@ namespace WzComparerR2.CharaSimControl
         internal static Bitmap UIToolTipNew_img_Item_Equip_frame_set_line => GetBitmap(nameof(UIToolTipNew_img_Item_Equip_frame_set_line));
         internal static Bitmap UIToolTipNew_img_Item_Equip_frame_set_mid => GetBitmap(nameof(UIToolTipNew_img_Item_Equip_frame_set_mid));
         internal static Bitmap UIToolTipNew_img_Item_Equip_frame_set_top => GetBitmap(nameof(UIToolTipNew_img_Item_Equip_frame_set_top));
+        internal static Bitmap UIToolTipNew_img_Item_Equip_imgFont_atkPow_plus_0 => GetBitmap(nameof(UIToolTipNew_img_Item_Equip_imgFont_atkPow_plus_0));
         internal static Bitmap UIToolTipNew_img_Item_Equip_textIcon_potential_detail_epic => GetBitmap(nameof(UIToolTipNew_img_Item_Equip_textIcon_potential_detail_epic));
         internal static Bitmap UIToolTipNew_img_Item_Equip_textIcon_potential_detail_legendary => GetBitmap(nameof(UIToolTipNew_img_Item_Equip_textIcon_potential_detail_legendary));
         internal static Bitmap UIToolTipNew_img_Item_Equip_textIcon_potential_detail_rare => GetBitmap(nameof(UIToolTipNew_img_Item_Equip_textIcon_potential_detail_rare));
@@ -40,6 +40,8 @@ namespace WzComparerR2.CharaSimControl
         internal static Bitmap UIToolTipNew_img_Item_Equip_textIcon_potential_title_normal => GetBitmap(nameof(UIToolTipNew_img_Item_Equip_textIcon_potential_title_normal));
         internal static Bitmap UIToolTipNew_img_Item_Equip_textIcon_potential_title_rare => GetBitmap(nameof(UIToolTipNew_img_Item_Equip_textIcon_potential_title_rare));
         internal static Bitmap UIToolTipNew_img_Item_Equip_textIcon_potential_title_unique => GetBitmap(nameof(UIToolTipNew_img_Item_Equip_textIcon_potential_title_unique));
+        internal static Bitmap UIToolTipNew_img_Item_Equip_textIcon_set_guide_lock => GetBitmap(nameof(UIToolTipNew_img_Item_Equip_textIcon_set_guide_lock));
+        internal static Bitmap UIToolTipNew_img_Item_Equip_textIcon_set_normal => GetBitmap(nameof(UIToolTipNew_img_Item_Equip_textIcon_set_normal));
         internal static Bitmap UIToolTipNew_img_Item_Equip_textIcon_soulWeapon_normal => GetBitmap(nameof(UIToolTipNew_img_Item_Equip_textIcon_soulWeapon_normal));
         internal static Bitmap UIToolTipNew_img_Item_Equip_textIcon_starForce_empty => GetBitmap(nameof(UIToolTipNew_img_Item_Equip_textIcon_starForce_empty));
         internal static Bitmap UIToolTipNew_img_Item_Equip_textIcon_starForce_star => GetBitmap(nameof(UIToolTipNew_img_Item_Equip_textIcon_starForce_star));

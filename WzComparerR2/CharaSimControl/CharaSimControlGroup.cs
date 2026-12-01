@@ -25,17 +25,16 @@ namespace WzComparerR2.CharaSimControl
         private Character character;
         private StringLinker stringLinker;
 
-        internal QuickViewStyle PreviewStyle
+        internal void SetPreviewOptions(QuickViewStyle style, bool showLimitBreak)
         {
-            set
-            {
-                if (this.tooltip.PreviewStyle == value)
-                    return;
+            if (this.tooltip.SetPreviewOptions(style, showLimitBreak))
+                this.RefreshVisibleTooltip();
+        }
 
-                this.tooltip.PreviewStyle = value;
-                if (this.tooltip.Visible)
-                    this.tooltip.Refresh();
-            }
+        internal void RefreshVisibleTooltip()
+        {
+            if (this.tooltip.Visible)
+                this.tooltip.Refresh();
         }
 
         public AfrmItem UIItem

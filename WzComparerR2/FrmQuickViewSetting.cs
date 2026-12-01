@@ -151,6 +151,13 @@ namespace WzComparerR2
         }
 
         [Link]
+        public bool Gear_ShowLimitBreak
+        {
+            get { return checkBoxShowGearLimitBreak.Checked; }
+            set { checkBoxShowGearLimitBreak.Checked = value; }
+        }
+
+        [Link]
         public bool Item_ShowID
         {
             get { return checkBoxX5.Checked; }

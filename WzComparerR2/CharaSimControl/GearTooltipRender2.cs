@@ -47,6 +47,7 @@ namespace WzComparerR2.CharaSimControl
         }
 
         public bool ShowSpeed { get; set; }
+        public bool ShowLimitBreak { get; set; } = true;
         public bool ShowLevelOrSealed { get; set; }
         public bool ShowMedalTag { get; set; } = true;
         public bool IsCombineProperties { get; set; } = true;
@@ -552,7 +553,7 @@ namespace WzComparerR2.CharaSimControl
                 hasPart2 = true;
             }
 
-            if (Gear.Props.TryGetValue(GearPropType.limitBreak, out value) && value > 0) //突破上限
+            if (ShowLimitBreak && Gear.Props.TryGetValue(GearPropType.limitBreak, out value) && value > 0) //突破上限
             {
                 g.DrawString(ItemStringHelper.GetGearPropString(GearPropType.limitBreak, value), GearGraphics.ItemDetailFont, GearGraphics.GreenBrush2, 11, picH);
                 picH += 16;

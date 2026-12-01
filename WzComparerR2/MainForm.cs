@@ -132,7 +132,7 @@ namespace WzComparerR2
             //杂项配置
             labelItemAutoSaveFolder.Text = ImageHandlerConfig.Default.AutoSavePictureFolder;
             buttonItemAutoSave.Checked = ImageHandlerConfig.Default.AutoSaveEnabled;
-            comboBoxItemLanguage.SelectedIndex = Clamp(CharaSimConfig.Default.SelectedFontIndex, 0, comboBoxItemLanguage.Items.Count);
+            comboBoxItemLanguage.SelectedIndex = Clamp(CharaSimConfig.Default.SelectedFontIndex, 0, comboBoxItemLanguage.Items.Count - 1);
 
 
             //更新界面颜色
@@ -144,9 +144,8 @@ namespace WzComparerR2
         void UpdateCharaSimSettings()
         {
             var Setting = CharaSimConfig.Default;
-            bool previewStyleChanged = tooltipQuickView.PreviewStyle != Setting.QuickViewStyle;
-            tooltipQuickView.PreviewStyle = Setting.QuickViewStyle;
-            charaSimCtrl.PreviewStyle = Setting.QuickViewStyle;
+            bool previewChanged = tooltipQuickView.SetPreviewOptions(Setting.QuickViewStyle, Setting.Gear.ShowLimitBreak);
+            charaSimCtrl.SetPreviewOptions(Setting.QuickViewStyle, Setting.Gear.ShowLimitBreak);
             this.buttonItemAutoQuickView.Checked = Setting.AutoQuickView;
             tooltipQuickView.SkillRender.ShowProperties = Setting.Skill.ShowProperties;
             tooltipQuickView.SkillRender.ShowObjectID = Setting.Skill.ShowID;
@@ -172,7 +171,7 @@ namespace WzComparerR2
             tooltipQuickView.ItemRender.DisplayUnitOnSingleLine = Setting.DamageSkin.DisplayUnitOnSingleLine;
             tooltipQuickView.ItemRender.DamageSkinNumber = Setting.DamageSkin.DamageSkinNumber;
             tooltipQuickView.RecipeRender.ShowObjectID = Setting.Recipe.ShowID;
-            if (previewStyleChanged && tooltipQuickView.Visible && (tooltipQuickView.TargetItem is Item || tooltipQuickView.TargetItem is Gear))
+            if (previewChanged && tooltipQuickView.Visible && (tooltipQuickView.TargetItem is Item || tooltipQuickView.TargetItem is Gear))
             {
                 tooltipQuickView.Refresh();
             }
@@ -221,6 +220,9 @@ namespace WzComparerR2
 
         void CharaSimLoader_WzFileFinding(object sender, FindWzEventArgs e)
         {
+            var sourceStructure = e.WzFile?.WzStructure;
+            e.WzFile = null;
+            e.WzNode = null;
             string[] fullPath = null;
             if (!string.IsNullOrEmpty(e.FullPath)) //用fullpath作为输入参数
             {
@@ -231,8 +233,8 @@ namespace WzComparerR2
             List<Wz_Node> preSearch = new List<Wz_Node>();
             if (e.WzType != Wz_Type.Unknown) //用wztype作为输入参数
             {
-                IEnumerable<Wz_Structure> preSearchWz = e.WzFile?.WzStructure != null ?
-                    Enumerable.Repeat(e.WzFile.WzStructure, 1) :
+                IEnumerable<Wz_Structure> preSearchWz = sourceStructure != null ?
+                    Enumerable.Repeat(sourceStructure, 1) :
                     this.openedWz;
                 foreach (var wzs in preSearchWz)
                 {
@@ -252,13 +254,13 @@ namespace WzComparerR2
                         }
                     }
 
-                    // detect data.wz
-                    if (baseWz != null && !find)
+                    // A path may be present in the Base category even when a typed root also exists.
+                    if (baseWz != null && (!find || fullPath?.Length > 1))
                     {
                         string key = e.WzType.ToString();
                         foreach (Wz_Node node in baseWz.Node.Nodes)
                         {
-                            if (node.Text == key && node.Nodes.Count > 0)
+                            if (node.Text == key && node.Nodes.Count > 0 && !preSearch.Contains(node))
                             {
                                 preSearch.Add(node);
                             }
@@ -2849,10 +2851,10 @@ namespace WzComparerR2
                 case Wz_Type.Character:
                     if ((image = selectedNode.GetValue<Wz_Image>()) == null || !image.TryExtract())
                         return;
-                    CharaSimLoader.LoadSetItemsIfEmpty();
                     CharaSimLoader.LoadExclusiveEquipsIfEmpty();
                     if (selectedNode.FullPathToFile.Contains("Familiar"))
                     {
+                        CharaSimLoader.LoadSetItemsIfEmpty(wzf, null);
                         var familiar = Familiar.CreateFromNode(image.Node, PluginManager.FindWz);
                         obj = familiar;
                         if (familiar != null)
@@ -2866,6 +2868,8 @@ namespace WzComparerR2
                         obj = gear;
                         if (gear != null)
                         {
+                            CharaSimLoader.LoadSetItemsIfEmpty(wzf,
+                                gear.Props.TryGetValue(GearPropType.setItemID, out int setItemID) ? setItemID : null);
                             fileName = gear.ItemID + ".png";
                         }
                     }
@@ -2966,17 +2970,20 @@ namespace WzComparerR2
 
             if (item != null)
             {
-                GearGraphics.SetFontFamily(item.Text);
+                GearGraphics.SetFontFamily(item.Value as string ?? item.Text);
                 ConfigManager.Reload();
                 CharaSimConfig.Default.SelectedFontIndex = comboBoxItemLanguage.SelectedIndex;
                 ConfigManager.Save();
+                if (tooltipQuickView?.Visible == true)
+                    tooltipQuickView.Refresh();
+                charaSimCtrl?.RefreshVisibleTooltip();
             }
         }
 
         private void buttonItemClearSetItems_Click(object sender, EventArgs e)
         {
             int count = CharaSimLoader.LoadedSetItems.Count;
-            CharaSimLoader.LoadedSetItems.Clear();
+            CharaSimLoader.ClearSetItems();
             labelItemStatus.Text = "已经清空预读套装共" + count + "项。";
         }
 

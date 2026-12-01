@@ -66,6 +66,15 @@ namespace WzComparerR2.CharaSimControl
         public MobTooltipRenderer MobRender { get; private set; }
         public NpcTooltipRenderer NpcRender { get; private set; }
 
+        internal bool SetPreviewOptions(QuickViewStyle style, bool showLimitBreak)
+        {
+            bool changed = this.PreviewStyle != style || this.GearRender.ShowLimitBreak != showLimitBreak;
+            this.PreviewStyle = style;
+            this.GearRender.ShowLimitBreak = showLimitBreak;
+            this.ItemRender.ShowLinkedGearLimitBreak = showLimitBreak;
+            return changed;
+        }
+
         public string ImageFileName { get; set; }
 
         public bool ShowID

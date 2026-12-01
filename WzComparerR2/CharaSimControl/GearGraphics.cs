@@ -32,7 +32,7 @@ namespace WzComparerR2.CharaSimControl
             TBrushes["w"] = new TextureBrush(Resource.UIToolTip_img_Item_Frame2_w, WrapMode.Tile);
             TBrushes["nw"] = new TextureBrush(Resource.UIToolTip_img_Item_Frame2_nw, WrapMode.Clamp);
             TBrushes["c"] = new TextureBrush(Resource.UIToolTip_img_Item_Frame2_c, WrapMode.Tile);
-            SetFontFamily("宋体");
+            SetFontFamily(ModernTooltipTypography.DefaultFontFamily);
         }
 
         public static readonly Dictionary<string, TextureBrush> TBrushes;
@@ -61,6 +61,7 @@ namespace WzComparerR2.CharaSimControl
                 ItemDetailFont2 = null;
             }
             ItemDetailFont2 = new Font(fontName, 12f, GraphicsUnit.Pixel);
+            ModernTooltipTypography.SetFontFamily(fontName);
         }
 
         public static readonly Color GearBackColor = Color.FromArgb(204, 0, 51, 85);

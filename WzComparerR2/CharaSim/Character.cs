@@ -309,10 +309,11 @@ namespace WzComparerR2.CharaSim
             foreach (Gear gear in equip.GearsEquiped)
             {
                 if (gear.State == GearState.enable
-                    && gear.Props.TryGetValue(GearPropType.setItemID, out setItemID))
+                    && gear.Props.TryGetValue(GearPropType.setItemID, out setItemID)
+                    && CharaSimLoader.LoadedSetItems.TryGetValue(setItemID, out var setItem))
                 {
-                    CharaSimLoader.LoadedSetItems[setItemID].ItemIDs[gear.ItemID] = true;
-                    CharaSimLoader.LoadedSetItems[setItemID].currentCount++;
+                    setItem.ItemIDs[gear.ItemID] = true;
+                    setItem.currentCount++;
                 }
             }
             //验证所有setItem
