@@ -144,6 +144,9 @@ namespace WzComparerR2
         void UpdateCharaSimSettings()
         {
             var Setting = CharaSimConfig.Default;
+            bool previewStyleChanged = tooltipQuickView.PreviewStyle != Setting.QuickViewStyle;
+            tooltipQuickView.PreviewStyle = Setting.QuickViewStyle;
+            charaSimCtrl.PreviewStyle = Setting.QuickViewStyle;
             this.buttonItemAutoQuickView.Checked = Setting.AutoQuickView;
             tooltipQuickView.SkillRender.ShowProperties = Setting.Skill.ShowProperties;
             tooltipQuickView.SkillRender.ShowObjectID = Setting.Skill.ShowID;
@@ -169,6 +172,10 @@ namespace WzComparerR2
             tooltipQuickView.ItemRender.DisplayUnitOnSingleLine = Setting.DamageSkin.DisplayUnitOnSingleLine;
             tooltipQuickView.ItemRender.DamageSkinNumber = Setting.DamageSkin.DamageSkinNumber;
             tooltipQuickView.RecipeRender.ShowObjectID = Setting.Recipe.ShowID;
+            if (previewStyleChanged && tooltipQuickView.Visible && (tooltipQuickView.TargetItem is Item || tooltipQuickView.TargetItem is Gear))
+            {
+                tooltipQuickView.Refresh();
+            }
         }
 
         void UpdateWzLoadingSettings()

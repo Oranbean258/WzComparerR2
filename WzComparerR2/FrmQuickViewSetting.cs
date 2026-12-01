@@ -24,6 +24,7 @@ namespace WzComparerR2
 #endif
             this.comboBoxEx1.SelectedIndex = 0;
             this.comboBoxEx2.SelectedIndex = 0;
+            this.previewStyleComboBox.SelectedIndex = 0;
         }
 
         [Link]
@@ -215,6 +216,7 @@ namespace WzComparerR2
 
         public void Load(CharaSimConfig config)
         {
+            this.previewStyleComboBox.SelectedIndex = config.QuickViewStyle == QuickViewStyle.Modern ? 1 : 0;
             var linkProp = this.GetType().GetProperties(BindingFlags.Public | BindingFlags.Instance)
                 .Where(prop => prop.GetCustomAttributes(typeof(LinkAttribute), false).Length > 0);
 
@@ -234,6 +236,7 @@ namespace WzComparerR2
 
         public void Save(CharaSimConfig config)
         {
+            config.QuickViewStyle = this.previewStyleComboBox.SelectedIndex == 1 ? QuickViewStyle.Modern : QuickViewStyle.Classic;
             var linkProp = this.GetType().GetProperties(BindingFlags.Public | BindingFlags.Instance)
                 .Where(prop => prop.GetCustomAttributes(typeof(LinkAttribute), false).Length > 0);
 

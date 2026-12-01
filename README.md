@@ -37,6 +37,12 @@ Clone repository with submodules.
 # Compile
 - vs2022 or higher/.net 8 SDK
 
+## 道具和装备快速预览
+
+在「快速预览设置」底部选择「预览样式」，可在旧版和新版之间切换。设置会保存，默认使用旧版。道具和装备关联的套装、配方和配方产物也会应用所选样式。
+
+新版布局参考 seotbeo 在 [Issue #403](https://github.com/Kagamia/WzComparerR2/issues/403) 提供的实现及配套贴图。新增的内置文案使用简体中文，名称和说明继续来自加载的 WZ。以后可通过与 `QuickViewText.resx` 使用相同键名的 `QuickViewText.en.resx` 接入英文文案。
+
 # Credits and Acknowledgement
 - **Fiel** ([Southperry](http://www.southperry.net))  wz文件读取代码改造自WzExtract 以及WzPatcher
 - **Index** ([Exrpg](http://bbs.exrpg.com/space-uid-137285.html)) MapRender的原始代码 以及libgif

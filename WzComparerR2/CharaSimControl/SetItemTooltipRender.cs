@@ -263,59 +263,47 @@ namespace WzComparerR2.CharaSimControl
                 //Brush brush = effect.Value.Enabled ? Brushes.White : GearGraphics.GrayBrush2;
                 var color = effect.Value.Enabled ? Color.White : GearGraphics.GrayColor2;
 
-                //T116 合并套装
-                var props = IsCombineProperties ? Gear.CombineProperties(effect.Value.PropsV5) : effect.Value.PropsV5;
-                foreach (KeyValuePair<GearPropType, object> prop in props)
+                foreach (string summary in GetEffectSummaries(effect.Value))
                 {
-                    if (prop.Key == GearPropType.Option)
-                    {
-                        List<Potential> ops = (List<Potential>)prop.Value;
-                        foreach (Potential p in ops)
+                    GearGraphics.DrawPlainText(g, summary, GearGraphics.ItemDetailFont2, color, 10, 244, ref picHeight, 16);
+                }
+            }
+        }
+
+        protected IEnumerable<string> GetEffectSummaries(SetItemEffect effect)
+        {
+            var props = IsCombineProperties ? Gear.CombineProperties(effect.PropsV5) : effect.PropsV5;
+            foreach (var prop in props)
+            {
+                switch (prop.Key)
+                {
+                    case GearPropType.Option:
+                        foreach (var potential in (List<Potential>)prop.Value)
+                            yield return potential.ConvertSummary();
+                        break;
+                    case GearPropType.OptionToMob:
+                        foreach (var option in (List<SetItemOptionToMob>)prop.Value)
+                            yield return option.ConvertSummary();
+                        break;
+                    case GearPropType.activeSkill:
+                        foreach (var skill in (List<SetItemActiveSkill>)prop.Value)
                         {
-                            GearGraphics.DrawPlainText(g, p.ConvertSummary(), GearGraphics.ItemDetailFont2, color, 10, 244, ref picHeight, 16);
+                            string name = StringLinker != null && StringLinker.StringSkill.TryGetValue(skill.SkillID, out var result)
+                                ? result.Name : skill.SkillID.ToString();
+                            yield return QuickViewText.Format("SetSkillEffect", name);
                         }
-                    }
-                    else if (prop.Key == GearPropType.OptionToMob)
-                    {
-                        List<SetItemOptionToMob> ops = (List<SetItemOptionToMob>)prop.Value;
-                        foreach (SetItemOptionToMob p in ops)
+                        break;
+                    case GearPropType.bonusByTime:
+                        foreach (var bonus in (List<SetItemBonusByTime>)prop.Value)
                         {
-                            GearGraphics.DrawPlainText(g, p.ConvertSummary(), GearGraphics.ItemDetailFont2, color, 10, 244, ref picHeight, 16);
+                            yield return QuickViewText.Format("SetTimeEffect", bonus.TermStart);
+                            foreach (var bonusProp in bonus.Props)
+                                yield return ItemStringHelper.GetGearPropString(bonusProp.Key, Convert.ToInt32(bonusProp.Value));
                         }
-                    }
-                    else if (prop.Key == GearPropType.activeSkill)
-                    {
-                        List<SetItemActiveSkill> ops = (List<SetItemActiveSkill>)prop.Value;
-                        foreach (SetItemActiveSkill p in ops)
-                        {
-                            StringResult sr;
-                            if (StringLinker == null || !StringLinker.StringSkill.TryGetValue(p.SkillID, out sr))
-                            {
-                                sr = new StringResult();
-                                sr.Name = p.SkillID.ToString();
-                            }
-                            string summary = $"可以使用<{sr.Name}>技能";
-                            GearGraphics.DrawPlainText(g, summary, GearGraphics.ItemDetailFont2, color, 10, 244, ref picHeight, 16);
-                        }
-                    }
-                    else if (prop.Key == GearPropType.bonusByTime)
-                    {
-                        var ops = (List<SetItemBonusByTime>)prop.Value;
-                        foreach (SetItemBonusByTime p in ops)
-                        {
-                            GearGraphics.DrawPlainText(g, $"{p.TermStart}小时后", GearGraphics.ItemDetailFont2, color, 10, 244, ref picHeight, 16);
-                            foreach (var bonusProp in p.Props)
-                            {
-                                var summary = ItemStringHelper.GetGearPropString(bonusProp.Key, Convert.ToInt32(bonusProp.Value));
-                                GearGraphics.DrawPlainText(g, summary, GearGraphics.ItemDetailFont2, color, 10, 244, ref picHeight, 16);
-                            }
-                        }
-                    }
-                    else
-                    {
-                        var summary = ItemStringHelper.GetGearPropString(prop.Key, Convert.ToInt32(prop.Value));
-                        GearGraphics.DrawPlainText(g, summary, GearGraphics.ItemDetailFont2, color, 10, 244, ref picHeight, 16);
-                    }
+                        break;
+                    default:
+                        yield return ItemStringHelper.GetGearPropString(prop.Key, Convert.ToInt32(prop.Value));
+                        break;
                 }
             }
         }

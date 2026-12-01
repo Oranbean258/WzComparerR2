@@ -911,7 +911,7 @@ namespace WzComparerR2.CharaSimControl
             return setBitmap;
         }
 
-        private Bitmap RenderLevelOrSealed(out int picHeight)
+        protected Bitmap RenderLevelOrSealed(out int picHeight)
         {
             Bitmap levelOrSealed = null;
             Graphics g = null;

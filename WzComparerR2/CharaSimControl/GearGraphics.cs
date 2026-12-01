@@ -404,10 +404,43 @@ namespace WzComparerR2.CharaSimControl
 
         public static void DrawNewTooltipBack(Graphics g, int x, int y, int width, int height)
         {
-            Dictionary<string, TextureBrush> res = TBrushes;
+            DrawTooltipBack(g, x, y, width, height, TBrushes);
+        }
+
+        internal static void DrawModernTooltipBack(Graphics g, int x, int y, int width, int height)
+        {
+            var brushes = ModernTooltipFrame.Brushes;
+            lock (brushes)
+            {
+                DrawTooltipBack(g, x, y, width, height, brushes);
+            }
+        }
+
+        private static class ModernTooltipFrame
+        {
+            internal static readonly Dictionary<string, TextureBrush> Brushes = new Dictionary<string, TextureBrush>
+            {
+                ["n"] = new TextureBrush(ModernTooltipResources.UIToolTipNew_img_Item_Common_frame_flexible_n, WrapMode.Tile),
+                ["ne"] = new TextureBrush(ModernTooltipResources.UIToolTipNew_img_Item_Common_frame_flexible_ne, WrapMode.Clamp),
+                ["e"] = new TextureBrush(ModernTooltipResources.UIToolTipNew_img_Item_Common_frame_flexible_e, WrapMode.Tile),
+                ["se"] = new TextureBrush(ModernTooltipResources.UIToolTipNew_img_Item_Common_frame_flexible_se, WrapMode.Clamp),
+                ["s"] = new TextureBrush(ModernTooltipResources.UIToolTipNew_img_Item_Common_frame_flexible_s, WrapMode.Tile),
+                ["sw"] = new TextureBrush(ModernTooltipResources.UIToolTipNew_img_Item_Common_frame_flexible_sw, WrapMode.Clamp),
+                ["w"] = new TextureBrush(ModernTooltipResources.UIToolTipNew_img_Item_Common_frame_flexible_w, WrapMode.Tile),
+                ["nw"] = new TextureBrush(ModernTooltipResources.UIToolTipNew_img_Item_Common_frame_flexible_nw, WrapMode.Clamp),
+                ["c"] = new TextureBrush(ModernTooltipResources.UIToolTipNew_img_Item_Common_frame_flexible_c, WrapMode.Tile)
+            };
+        }
+
+        private static void DrawTooltipBack(Graphics g, int x, int y, int width, int height, Dictionary<string, TextureBrush> res)
+        {
             //测算准线
-            int[] guideX = new int[4] { 0, res["w"].Image.Width, width - res["e"].Image.Width, width };
-            int[] guideY = new int[4] { 0, res["n"].Image.Height, height - res["s"].Image.Height, height };
+            using Image west = res["w"].Image;
+            using Image east = res["e"].Image;
+            using Image north = res["n"].Image;
+            using Image south = res["s"].Image;
+            int[] guideX = new int[4] { 0, west.Width, width - east.Width, width };
+            int[] guideY = new int[4] { 0, north.Height, height - south.Height, height };
             for (int i = 0; i < guideX.Length; i++) guideX[i] += x;
             for (int i = 0; i < guideY.Length; i++) guideY[i] += y;
             //绘制四角

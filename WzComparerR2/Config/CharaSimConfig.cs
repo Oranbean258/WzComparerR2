@@ -6,6 +6,12 @@ using System.Configuration;
 
 namespace WzComparerR2.Config
 {
+    public enum QuickViewStyle
+    {
+        Classic,
+        Modern,
+    }
+
     [SectionName("WcR2.CharaSim")]
     public sealed class CharaSimConfig : ConfigSectionBase<CharaSimConfig>
     {
@@ -21,6 +27,13 @@ namespace WzComparerR2.Config
         {
             get { return (ConfigItem<bool>)this["autoQuickView"]; }
             set { this["autoQuickView"] = value; }
+        }
+
+        [ConfigurationProperty("quickViewStyle", DefaultValue = QuickViewStyle.Classic)]
+        public QuickViewStyle QuickViewStyle
+        {
+            get { return (QuickViewStyle)this["quickViewStyle"]; }
+            set { this["quickViewStyle"] = value; }
         }
 
         [ConfigurationProperty("skill")]

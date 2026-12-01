@@ -63,6 +63,8 @@
             this.checkBoxX3 = new DevComponents.DotNetBar.Controls.CheckBoxX();
             this.superTabItem2 = new DevComponents.DotNetBar.SuperTabItem();
             this.panelEx1 = new DevComponents.DotNetBar.PanelEx();
+            this.previewStyleLabel = new System.Windows.Forms.Label();
+            this.previewStyleComboBox = new System.Windows.Forms.ComboBox();
             this.buttonX2 = new DevComponents.DotNetBar.ButtonX();
             this.buttonX1 = new DevComponents.DotNetBar.ButtonX();
             this.checkBoxX11 = new DevComponents.DotNetBar.Controls.CheckBoxX();
@@ -506,6 +508,8 @@
             this.panelEx1.ColorSchemeStyle = DevComponents.DotNetBar.eDotNetBarStyle.StyleManagerControlled;
             this.panelEx1.Controls.Add(this.buttonX2);
             this.panelEx1.Controls.Add(this.buttonX1);
+            this.panelEx1.Controls.Add(this.previewStyleComboBox);
+            this.panelEx1.Controls.Add(this.previewStyleLabel);
             this.panelEx1.DisabledBackColor = System.Drawing.Color.Empty;
             this.panelEx1.Dock = System.Windows.Forms.DockStyle.Bottom;
             this.panelEx1.Location = new System.Drawing.Point(0, 251);
@@ -519,6 +523,26 @@
             this.panelEx1.Style.ForeColor.ColorSchemePart = DevComponents.DotNetBar.eColorSchemePart.PanelText;
             this.panelEx1.Style.GradientAngle = 90;
             this.panelEx1.TabIndex = 1;
+            //
+            // previewStyleLabel
+            //
+            this.previewStyleLabel.AutoSize = true;
+            this.previewStyleLabel.BackColor = System.Drawing.Color.Transparent;
+            this.previewStyleLabel.Location = new System.Drawing.Point(8, 9);
+            this.previewStyleLabel.Name = "previewStyleLabel";
+            this.previewStyleLabel.TabIndex = 0;
+            this.previewStyleLabel.Text = "预览样式";
+            //
+            // previewStyleComboBox
+            //
+            this.previewStyleComboBox.AccessibleName = "预览样式";
+            this.previewStyleComboBox.DropDownStyle = System.Windows.Forms.ComboBoxStyle.DropDownList;
+            this.previewStyleComboBox.FormattingEnabled = true;
+            this.previewStyleComboBox.Items.AddRange(new object[] { "旧版", "新版" });
+            this.previewStyleComboBox.Location = new System.Drawing.Point(63, 5);
+            this.previewStyleComboBox.Name = "previewStyleComboBox";
+            this.previewStyleComboBox.Size = new System.Drawing.Size(91, 20);
+            this.previewStyleComboBox.TabIndex = 1;
             // 
             // buttonX2
             // 
@@ -529,7 +553,7 @@
             this.buttonX2.Name = "buttonX2";
             this.buttonX2.Size = new System.Drawing.Size(60, 23);
             this.buttonX2.Style = DevComponents.DotNetBar.eDotNetBarStyle.StyleManagerControlled;
-            this.buttonX2.TabIndex = 1;
+            this.buttonX2.TabIndex = 3;
             this.buttonX2.Text = "取消";
             // 
             // buttonX1
@@ -541,7 +565,7 @@
             this.buttonX1.Name = "buttonX1";
             this.buttonX1.Size = new System.Drawing.Size(60, 23);
             this.buttonX1.Style = DevComponents.DotNetBar.eDotNetBarStyle.StyleManagerControlled;
-            this.buttonX1.TabIndex = 0;
+            this.buttonX1.TabIndex = 2;
             this.buttonX1.Text = "确定";
             // 
             // checkBoxX11
@@ -759,6 +783,7 @@
             this.superTabControlPanel5.ResumeLayout(false);
             this.superTabControlPanel5.PerformLayout();
             this.panelEx1.ResumeLayout(false);
+            this.panelEx1.PerformLayout();
             this.ResumeLayout(false);
 
         }
@@ -789,6 +814,8 @@
         private DevComponents.Editors.ComboItem comboItem9;
         private DevComponents.Editors.ComboItem comboItem10;
         private DevComponents.DotNetBar.PanelEx panelEx1;
+        private System.Windows.Forms.Label previewStyleLabel;
+        private System.Windows.Forms.ComboBox previewStyleComboBox;
         private DevComponents.DotNetBar.ButtonX buttonX1;
         private DevComponents.DotNetBar.ButtonX buttonX2;
         private DevComponents.DotNetBar.Controls.CheckBoxX checkBoxX3;

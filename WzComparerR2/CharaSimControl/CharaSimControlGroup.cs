@@ -5,6 +5,7 @@ using System.Drawing;
 using System.Text;
 using WzComparerR2.Common;
 using WzComparerR2.CharaSim;
+using WzComparerR2.Config;
 using WzComparerR2.Controls;
 
 namespace WzComparerR2.CharaSimControl
@@ -23,6 +24,19 @@ namespace WzComparerR2.CharaSimControl
         private AfrmEquip frmEquip;
         private Character character;
         private StringLinker stringLinker;
+
+        internal QuickViewStyle PreviewStyle
+        {
+            set
+            {
+                if (this.tooltip.PreviewStyle == value)
+                    return;
+
+                this.tooltip.PreviewStyle = value;
+                if (this.tooltip.Visible)
+                    this.tooltip.Refresh();
+            }
+        }
 
         public AfrmItem UIItem
         {

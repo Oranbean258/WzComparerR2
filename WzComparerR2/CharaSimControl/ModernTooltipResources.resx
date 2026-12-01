@@ -1,0 +1,128 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <!-- Frame slices and icons from seotbeo/CharaSimResource commits fc25576, 3a1720a and 2682b73.
+       Source: https://github.com/seotbeo/CharaSimResource -->
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+  <resheader name="reader">
+    <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <resheader name="writer">
+    <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <data name="UIToolTipNew_img_Item_Common_ItemIcon_base" type="System.Resources.ResXFileRef, System.Windows.Forms">
+    <value>ModernTooltipAssets\UIToolTipNew.img.Item.Common.ItemIcon.base.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
+  </data>
+  <data name="UIToolTipNew_img_Item_Common_ItemIcon_base_custom" type="System.Resources.ResXFileRef, System.Windows.Forms">
+    <value>ModernTooltipAssets\UIToolTipNew.img.Item.Common.ItemIcon.base.custom.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
+  </data>
+  <data name="UIToolTipNew_img_Item_Common_ItemIcon_shade" type="System.Resources.ResXFileRef, System.Windows.Forms">
+    <value>ModernTooltipAssets\UIToolTipNew.img.Item.Common.ItemIcon.shade.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
+  </data>
+  <data name="UIToolTipNew_img_Item_Common_frame_fixed_btm" type="System.Resources.ResXFileRef, System.Windows.Forms">
+    <value>ModernTooltipAssets\UIToolTipNew.img.Item.Common.frame.fixed.btm.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
+  </data>
+  <data name="UIToolTipNew_img_Item_Common_frame_fixed_line" type="System.Resources.ResXFileRef, System.Windows.Forms">
+    <value>ModernTooltipAssets\UIToolTipNew.img.Item.Common.frame.fixed.line.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
+  </data>
+  <data name="UIToolTipNew_img_Item_Common_frame_fixed_mid" type="System.Resources.ResXFileRef, System.Windows.Forms">
+    <value>ModernTooltipAssets\UIToolTipNew.img.Item.Common.frame.fixed.mid.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
+  </data>
+  <data name="UIToolTipNew_img_Item_Common_frame_fixed_top" type="System.Resources.ResXFileRef, System.Windows.Forms">
+    <value>ModernTooltipAssets\UIToolTipNew.img.Item.Common.frame.fixed.top.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
+  </data>
+  <data name="UIToolTipNew_img_Item_Common_frame_flexible_c" type="System.Resources.ResXFileRef, System.Windows.Forms">
+    <value>ModernTooltipAssets\UIToolTipNew.img.Item.Common.frame.flexible.c.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
+  </data>
+  <data name="UIToolTipNew_img_Item_Common_frame_flexible_e" type="System.Resources.ResXFileRef, System.Windows.Forms">
+    <value>ModernTooltipAssets\UIToolTipNew.img.Item.Common.frame.flexible.e.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
+  </data>
+  <data name="UIToolTipNew_img_Item_Common_frame_flexible_n" type="System.Resources.ResXFileRef, System.Windows.Forms">
+    <value>ModernTooltipAssets\UIToolTipNew.img.Item.Common.frame.flexible.n.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
+  </data>
+  <data name="UIToolTipNew_img_Item_Common_frame_flexible_ne" type="System.Resources.ResXFileRef, System.Windows.Forms">
+    <value>ModernTooltipAssets\UIToolTipNew.img.Item.Common.frame.flexible.ne.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
+  </data>
+  <data name="UIToolTipNew_img_Item_Common_frame_flexible_nw" type="System.Resources.ResXFileRef, System.Windows.Forms">
+    <value>ModernTooltipAssets\UIToolTipNew.img.Item.Common.frame.flexible.nw.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
+  </data>
+  <data name="UIToolTipNew_img_Item_Common_frame_flexible_s" type="System.Resources.ResXFileRef, System.Windows.Forms">
+    <value>ModernTooltipAssets\UIToolTipNew.img.Item.Common.frame.flexible.s.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
+  </data>
+  <data name="UIToolTipNew_img_Item_Common_frame_flexible_se" type="System.Resources.ResXFileRef, System.Windows.Forms">
+    <value>ModernTooltipAssets\UIToolTipNew.img.Item.Common.frame.flexible.se.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
+  </data>
+  <data name="UIToolTipNew_img_Item_Common_frame_flexible_sw" type="System.Resources.ResXFileRef, System.Windows.Forms">
+    <value>ModernTooltipAssets\UIToolTipNew.img.Item.Common.frame.flexible.sw.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
+  </data>
+  <data name="UIToolTipNew_img_Item_Common_frame_flexible_w" type="System.Resources.ResXFileRef, System.Windows.Forms">
+    <value>ModernTooltipAssets\UIToolTipNew.img.Item.Common.frame.flexible.w.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
+  </data>
+  <data name="UIToolTipNew_img_Item_Equip_frame_common_category_c" type="System.Resources.ResXFileRef, System.Windows.Forms">
+    <value>ModernTooltipAssets\UIToolTipNew.img.Item.Equip.frame.common.category.c.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
+  </data>
+  <data name="UIToolTipNew_img_Item_Equip_frame_common_category_e" type="System.Resources.ResXFileRef, System.Windows.Forms">
+    <value>ModernTooltipAssets\UIToolTipNew.img.Item.Equip.frame.common.category.e.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
+  </data>
+  <data name="UIToolTipNew_img_Item_Equip_frame_common_category_w" type="System.Resources.ResXFileRef, System.Windows.Forms">
+    <value>ModernTooltipAssets\UIToolTipNew.img.Item.Equip.frame.common.category.w.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
+  </data>
+  <data name="UIToolTipNew_img_Item_Equip_frame_set_btm" type="System.Resources.ResXFileRef, System.Windows.Forms">
+    <value>ModernTooltipAssets\UIToolTipNew.img.Item.Equip.frame.set.btm.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
+  </data>
+  <data name="UIToolTipNew_img_Item_Equip_frame_set_line" type="System.Resources.ResXFileRef, System.Windows.Forms">
+    <value>ModernTooltipAssets\UIToolTipNew.img.Item.Equip.frame.set.line.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
+  </data>
+  <data name="UIToolTipNew_img_Item_Equip_frame_set_mid" type="System.Resources.ResXFileRef, System.Windows.Forms">
+    <value>ModernTooltipAssets\UIToolTipNew.img.Item.Equip.frame.set.mid.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
+  </data>
+  <data name="UIToolTipNew_img_Item_Equip_frame_set_top" type="System.Resources.ResXFileRef, System.Windows.Forms">
+    <value>ModernTooltipAssets\UIToolTipNew.img.Item.Equip.frame.set.top.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
+  </data>
+  <data name="UIToolTipNew_img_Item_Equip_textIcon_potential_detail_epic" type="System.Resources.ResXFileRef, System.Windows.Forms">
+    <value>ModernTooltipAssets\UIToolTipNew.img.Item.Equip.textIcon.potential.detail.epic.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
+  </data>
+  <data name="UIToolTipNew_img_Item_Equip_textIcon_potential_detail_legendary" type="System.Resources.ResXFileRef, System.Windows.Forms">
+    <value>ModernTooltipAssets\UIToolTipNew.img.Item.Equip.textIcon.potential.detail.legendary.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
+  </data>
+  <data name="UIToolTipNew_img_Item_Equip_textIcon_potential_detail_rare" type="System.Resources.ResXFileRef, System.Windows.Forms">
+    <value>ModernTooltipAssets\UIToolTipNew.img.Item.Equip.textIcon.potential.detail.rare.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
+  </data>
+  <data name="UIToolTipNew_img_Item_Equip_textIcon_potential_detail_unique" type="System.Resources.ResXFileRef, System.Windows.Forms">
+    <value>ModernTooltipAssets\UIToolTipNew.img.Item.Equip.textIcon.potential.detail.unique.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
+  </data>
+  <data name="UIToolTipNew_img_Item_Equip_textIcon_potential_title_epic" type="System.Resources.ResXFileRef, System.Windows.Forms">
+    <value>ModernTooltipAssets\UIToolTipNew.img.Item.Equip.textIcon.potential.title.epic.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
+  </data>
+  <data name="UIToolTipNew_img_Item_Equip_textIcon_potential_title_legendary" type="System.Resources.ResXFileRef, System.Windows.Forms">
+    <value>ModernTooltipAssets\UIToolTipNew.img.Item.Equip.textIcon.potential.title.legendary.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
+  </data>
+  <data name="UIToolTipNew_img_Item_Equip_textIcon_potential_title_normal" type="System.Resources.ResXFileRef, System.Windows.Forms">
+    <value>ModernTooltipAssets\UIToolTipNew.img.Item.Equip.textIcon.potential.title.normal.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
+  </data>
+  <data name="UIToolTipNew_img_Item_Equip_textIcon_potential_title_rare" type="System.Resources.ResXFileRef, System.Windows.Forms">
+    <value>ModernTooltipAssets\UIToolTipNew.img.Item.Equip.textIcon.potential.title.rare.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
+  </data>
+  <data name="UIToolTipNew_img_Item_Equip_textIcon_potential_title_unique" type="System.Resources.ResXFileRef, System.Windows.Forms">
+    <value>ModernTooltipAssets\UIToolTipNew.img.Item.Equip.textIcon.potential.title.unique.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
+  </data>
+  <data name="UIToolTipNew_img_Item_Equip_textIcon_soulWeapon_normal" type="System.Resources.ResXFileRef, System.Windows.Forms">
+    <value>ModernTooltipAssets\UIToolTipNew.img.Item.Equip.textIcon.soulWeapon.normal.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
+  </data>
+  <data name="UIToolTipNew_img_Item_Equip_textIcon_starForce_empty" type="System.Resources.ResXFileRef, System.Windows.Forms">
+    <value>ModernTooltipAssets\UIToolTipNew.img.Item.Equip.textIcon.starForce.empty.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
+  </data>
+  <data name="UIToolTipNew_img_Item_Equip_textIcon_starForce_star" type="System.Resources.ResXFileRef, System.Windows.Forms">
+    <value>ModernTooltipAssets\UIToolTipNew.img.Item.Equip.textIcon.starForce.star.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
+  </data>
+  <data name="UIToolTipNew_img_Skill_Frame_dotline_c" type="System.Resources.ResXFileRef, System.Windows.Forms">
+    <value>ModernTooltipAssets\UIToolTipNew.img.Skill.Frame.dotline_c.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
+  </data>
+  <data name="UIToolTip_img_Item_ItemIcon_canvas_Backgrnd" type="System.Resources.ResXFileRef, System.Windows.Forms">
+    <value>ModernTooltipAssets\UIToolTip.img.Item.ItemIcon.canvas_Backgrnd.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
+  </data>
+</root>

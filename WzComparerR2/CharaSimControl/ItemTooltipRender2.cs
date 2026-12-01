@@ -65,13 +65,13 @@ namespace WzComparerR2.CharaSimControl
             }
             //绘制道具
             int picHeight;
-            Bitmap itemBmp = RenderItem(out picHeight);
+            Bitmap itemBmp = RenderItem(out picHeight, out var separators);
             List<Bitmap> recipeInfoBmps = new();
             List<Bitmap> recipeItemBmps = new();
             Bitmap setItemBmp = null;
 
             //图纸相关
-            if (this.item.Recipes.Count > 0)
+            if ((this.LinkRecipeInfo || this.LinkRecipeItem) && this.item.Recipes.Count > 0)
             {
                 foreach (int recipeID in this.item.Recipes)
                 {
@@ -158,6 +158,7 @@ namespace WzComparerR2.CharaSimControl
                 DamageSkin damageSkin = DamageSkin.CreateFromNode(PluginManager.FindWz($@"Etc\DamageSkin.img\{item.DamageSkinID}"), PluginManager.FindWz) ?? DamageSkin.CreateFromNode(PluginManager.FindWz($@"Effect\DamageSkin.img\{item.DamageSkinID}"), PluginManager.FindWz);
                 if (damageSkin != null)
                 {
+                    setItemBmp?.Dispose();
                     setItemBmp = RenderDamageSkin(damageSkin);
                 }
             }
@@ -167,7 +168,20 @@ namespace WzComparerR2.CharaSimControl
                 Familiar familiar = Familiar.CreateFromNode(PluginManager.FindWz($@"Character\Familiar\{item.FamiliarID}.img"), PluginManager.FindWz);
                 if (familiar != null)
                 {
-                    return RenderFamiliar(familiar);
+                    Bitmap familiarBmp = RenderFamiliar(familiar);
+                    if (!ShowFamiliarAlongsideItem)
+                    {
+                        itemBmp.Dispose();
+                        recipeInfoBmps.ForEach(bmp => bmp?.Dispose());
+                        recipeItemBmps.ForEach(bmp => bmp?.Dispose());
+                        setItemBmp?.Dispose();
+                        return familiarBmp;
+                    }
+                    if (familiarBmp != null)
+                    {
+                        setItemBmp?.Dispose();
+                        setItemBmp = familiarBmp;
+                    }
                 }
             }
 
@@ -217,12 +231,7 @@ namespace WzComparerR2.CharaSimControl
 
             if (itemBmp != null)
             {
-                //绘制背景区域
-                GearGraphics.DrawNewTooltipBack(g, 0, 0, itemBmp.Width, picHeight);
-                //复制图像
-                g.DrawImage(itemBmp, 0, 0, new Rectangle(0, 0, itemBmp.Width, picHeight), GraphicsUnit.Pixel);
-                //左上角
-                g.DrawImage(Resource.UIToolTip_img_Item_Frame2_cover, 3, 3);
+                DrawItemPanel(g, itemBmp, picHeight, separators);
 
                 if (this.ShowObjectID)
                 {
@@ -272,8 +281,18 @@ namespace WzComparerR2.CharaSimControl
             return tooltip;
         }
 
-        private Bitmap RenderItem(out int picH)
+        protected virtual bool ShowFamiliarAlongsideItem => false;
+
+        protected virtual void DrawItemPanel(Graphics g, Bitmap itemBitmap, int height, IReadOnlyList<int> separators)
         {
+            GearGraphics.DrawNewTooltipBack(g, 0, 0, itemBitmap.Width, height);
+            g.DrawImage(itemBitmap, 0, 0, new Rectangle(0, 0, itemBitmap.Width, height), GraphicsUnit.Pixel);
+            g.DrawImage(Resource.UIToolTip_img_Item_Frame2_cover, 3, 3);
+        }
+
+        protected virtual Bitmap RenderItem(out int picH, out IReadOnlyList<int> separators)
+        {
+            separators = Array.Empty<int>();
             StringFormat format = (StringFormat)StringFormat.GenericDefault.Clone();
             long value;
 
@@ -596,7 +615,7 @@ namespace WzComparerR2.CharaSimControl
             TooltipRender renderer = this.LinkRecipeInfoRender;
             if (renderer == null)
             {
-                RecipeTooltipRender defaultRenderer = new RecipeTooltipRender();
+                TooltipRender defaultRenderer = CreateLinkedRecipeRenderer();
                 defaultRenderer.StringLinker = this.StringLinker;
                 defaultRenderer.ShowObjectID = false;
                 renderer = defaultRenderer;
@@ -611,7 +630,7 @@ namespace WzComparerR2.CharaSimControl
             TooltipRender renderer = this.LinkRecipeGearRender;
             if (renderer == null)
             {
-                GearTooltipRender2 defaultRenderer = new GearTooltipRender2();
+                TooltipRender defaultRenderer = CreateLinkedGearRenderer();
                 defaultRenderer.StringLinker = this.StringLinker;
                 defaultRenderer.ShowObjectID = false;
                 renderer = defaultRenderer;
@@ -626,7 +645,7 @@ namespace WzComparerR2.CharaSimControl
             TooltipRender renderer = this.LinkRecipeItemRender;
             if (renderer == null)
             {
-                ItemTooltipRender2 defaultRenderer = new ItemTooltipRender2();
+                TooltipRender defaultRenderer = CreateLinkedItemRenderer();
                 defaultRenderer.StringLinker = this.StringLinker;
                 defaultRenderer.ShowObjectID = false;
                 renderer = defaultRenderer;
@@ -641,7 +660,7 @@ namespace WzComparerR2.CharaSimControl
             TooltipRender renderer = this.SetItemRender;
             if (renderer == null)
             {
-                var defaultRenderer = new SetItemTooltipRender();
+                TooltipRender defaultRenderer = CreateLinkedSetRenderer();
                 defaultRenderer.StringLinker = this.StringLinker;
                 defaultRenderer.ShowObjectID = false;
                 renderer = defaultRenderer;
@@ -651,7 +670,15 @@ namespace WzComparerR2.CharaSimControl
             return renderer.Render();
         }
 
-        private bool TryGetNickResource(long nickTag, out Wz_Node resNode)
+        protected virtual TooltipRender CreateLinkedRecipeRenderer() => new RecipeTooltipRender();
+
+        protected virtual TooltipRender CreateLinkedGearRenderer() => new GearTooltipRender2();
+
+        protected virtual TooltipRender CreateLinkedItemRenderer() => new ItemTooltipRender2();
+
+        protected virtual TooltipRender CreateLinkedSetRenderer() => new SetItemTooltipRender();
+
+        protected bool TryGetNickResource(long nickTag, out Wz_Node resNode)
         {
             resNode = PluginBase.PluginManager.FindWz("UI/NameTag.img/nick/" + nickTag);
             return resNode != null;

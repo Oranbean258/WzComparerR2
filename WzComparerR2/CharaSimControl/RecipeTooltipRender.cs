@@ -16,6 +16,7 @@ namespace WzComparerR2.CharaSimControl
         }
 
         public Recipe Recipe { get; set; }
+        internal bool UseModernStyle { get; set; }
 
         public override object TargetItem
         {
@@ -41,13 +42,17 @@ namespace WzComparerR2.CharaSimControl
             Graphics g = Graphics.FromImage(tooltip);
 
             //绘制背景区域
-            GearGraphics.DrawNewTooltipBack(g, 0, 0, tooltip.Width, tooltip.Height);
+            if (this.UseModernStyle)
+                GearGraphics.DrawModernTooltipBack(g, 0, 0, tooltip.Width, tooltip.Height);
+            else
+                GearGraphics.DrawNewTooltipBack(g, 0, 0, tooltip.Width, tooltip.Height);
 
             //复制图像
             g.DrawImage(originBmp, 0, 0, new Rectangle(0, 0, originBmp.Width, picHeight), GraphicsUnit.Pixel);
 
             //左上角
-            g.DrawImage(Resource.UIToolTip_img_Item_Frame2_cover, 3, 3);
+            if (!this.UseModernStyle)
+                g.DrawImage(Resource.UIToolTip_img_Item_Frame2_cover, 3, 3);
 
             if (this.ShowObjectID)
             {
@@ -70,7 +75,7 @@ namespace WzComparerR2.CharaSimControl
 
             picH = 10;
             StringResult sr;
-            string title = "制作配方";
+            string title = QuickViewText.Get("RecipeTitle");
             if (this.Recipe.MainTargetItemID != 0)
             {
                 sr = GetSRByItemID(this.Recipe.MainTargetItemID);
@@ -86,7 +91,7 @@ namespace WzComparerR2.CharaSimControl
             g.DrawString(title, GearGraphics.ItemDetailFont, GearGraphics.GreenBrush2, 145, picH, fmt);
             picH += 16;
 
-            g.DrawString("生成物品", GearGraphics.ItemDetailFont, GearGraphics.GreenBrush2, 13, picH);
+            g.DrawString(QuickViewText.Get("RecipeResults"), GearGraphics.ItemDetailFont, GearGraphics.GreenBrush2, 13, picH);
             picH += 16;
 
             fmt.Alignment = StringAlignment.Far;
@@ -102,7 +107,7 @@ namespace WzComparerR2.CharaSimControl
 
             picH += 4;
 
-            g.DrawString("消耗物品", GearGraphics.ItemDetailFont, GearGraphics.GreenBrush2, 13, picH);
+            g.DrawString(QuickViewText.Get("RecipeIngredients"), GearGraphics.ItemDetailFont, GearGraphics.GreenBrush2, 13, picH);
             picH += 16;
             foreach (RecipeItemInfo itemInfo in this.Recipe.RecipeItems)
             {

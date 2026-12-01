@@ -5,6 +5,7 @@ using System.Drawing;
 using System.Windows.Forms;
 using WzComparerR2.Common;
 using WzComparerR2.CharaSim;
+using WzComparerR2.Config;
 using WzComparerR2.Controls;
 
 namespace WzComparerR2.CharaSimControl
@@ -21,8 +22,6 @@ namespace WzComparerR2.CharaSimControl
             this.Size = new Size(1, 1);
             this.HideOnHover = true;
             this.FamiliarRender = new FamiliarTooltipRender();
-            this.GearRender = new GearTooltipRender2();
-            this.ItemRender = new ItemTooltipRender2();
             this.SkillRender = new SkillTooltipRender2();
             this.RecipeRender = new RecipeTooltipRender();
             this.MobRender = new MobTooltipRenderer();
@@ -37,6 +36,10 @@ namespace WzComparerR2.CharaSimControl
         private ContextMenuStrip menu;
         private bool showMenu;
         private bool showID;
+        private readonly GearTooltipRender2 classicGearRender = new GearTooltipRender2();
+        private readonly ItemTooltipRender2 classicItemRender = new ItemTooltipRender2();
+        private GearTooltipRender22 modernGearRender;
+        private ItemTooltipRender22 modernItemRender;
 
         public Object TargetItem
         {
@@ -49,8 +52,15 @@ namespace WzComparerR2.CharaSimControl
 
         
         public FamiliarTooltipRender FamiliarRender { get; private set; }
-        public GearTooltipRender2 GearRender { get; private set; }
-        public ItemTooltipRender2 ItemRender { get; private set; }
+        internal QuickViewStyle PreviewStyle { get; set; }
+
+        public GearTooltipRender2 GearRender => this.PreviewStyle == QuickViewStyle.Modern
+            ? this.modernGearRender ??= new GearTooltipRender22 { ShowObjectID = this.showID }
+            : this.classicGearRender;
+
+        public ItemTooltipRender2 ItemRender => this.PreviewStyle == QuickViewStyle.Modern
+            ? this.modernItemRender ??= new ItemTooltipRender22 { ShowObjectID = this.showID }
+            : this.classicItemRender;
         public SkillTooltipRender2 SkillRender { get; private set; }
         public RecipeTooltipRender RecipeRender { get; private set; }
         public MobTooltipRenderer MobRender { get; private set; }
@@ -65,8 +75,12 @@ namespace WzComparerR2.CharaSimControl
             {
                 this.showID = value;
                 this.FamiliarRender.ShowObjectID = value;
-                this.GearRender.ShowObjectID = value;
-                this.ItemRender.ShowObjectID = value;
+                this.classicGearRender.ShowObjectID = value;
+                this.classicItemRender.ShowObjectID = value;
+                if (this.modernGearRender != null)
+                    this.modernGearRender.ShowObjectID = value;
+                if (this.modernItemRender != null)
+                    this.modernItemRender.ShowObjectID = value;
                 this.SkillRender.ShowObjectID = value;
                 this.RecipeRender.ShowObjectID = value;
             }
@@ -95,10 +109,11 @@ namespace WzComparerR2.CharaSimControl
                 return;
 
             TooltipRender renderer;
-            if (item is Item)
+            if (item is Item itemTarget)
             {
-                renderer = ItemRender;
-                ItemRender.Item = this.item as Item;
+                var itemRenderer = this.ItemRender;
+                itemRenderer.Item = itemTarget;
+                renderer = itemRenderer;
             }
             else if (item is Familiar)
             {
