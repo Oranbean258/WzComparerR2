@@ -133,7 +133,7 @@
   <data name="SetEffectIntelligence" xml:space="preserve"><value>智力</value></data>
   <data name="SetEffectLuck" xml:space="preserve"><value>运气</value></data>
   <data name="SetEffectAllStat" xml:space="preserve"><value>全属性</value></data>
-  <data name="SetEffectHpMp" xml:space="preserve"><value>最大HP/最大MP</value></data>
+  <data name="SetEffectHpMp" xml:space="preserve"><value>最大HP/MP</value></data>
   <data name="SetEffectHp" xml:space="preserve"><value>最大 HP</value></data>
   <data name="SetEffectMp" xml:space="preserve"><value>最大 MP</value></data>
   <data name="SetEffectDf" xml:space="preserve"><value>最大 DF</value></data>

@@ -20,7 +20,7 @@ namespace WzComparerR2.CharaSimControl
         private const int Left = 15;
         private const int Right = Width - Left;
         private const int ValueX = 100;
-        private const int LineHeight = 16;
+        private const int LineHeight = 18;
 
         private const TextFormatFlags TextFlags = TextFormatFlags.NoPadding | TextFormatFlags.NoPrefix;
         private static readonly Color Subdued = Color.FromArgb(183, 191, 197);
@@ -350,10 +350,10 @@ namespace WzComparerR2.CharaSimControl
             var middle = ModernTooltipResources.UIToolTipNew_img_Item_Equip_frame_common_category_c;
             var end = ModernTooltipResources.UIToolTipNew_img_Item_Equip_frame_common_category_e;
             using var texture = new TextureBrush(middle, WrapMode.Tile);
+            var font = ModernTooltipTypography.BadgeFont;
             int x = Right;
             for (int index = labels.Count - 1; index >= 0; index--)
             {
-                var font = ModernTooltipTypography.DetailFont;
                 int labelWidth = Measure(g, labels[index], font);
                 int chipWidth = start.Width + labelWidth + end.Width;
                 if (x - chipWidth < Left && x != Right)
@@ -479,7 +479,7 @@ namespace WzComparerR2.CharaSimControl
             }
             if (skillNames.Count > 0)
             {
-                DrawRow(g, QuickViewText.Get("GearUsableSkills"), string.Join("，", skillNames), ref y, Subdued);
+                DrawRow(g, QuickViewText.Get("GearUsableSkills"), WrapSkillNames(g, skillNames), ref y, Subdued);
             }
 
             if (!Gear.FixLevel && Gear.Props.TryGetValue(GearPropType.level, out int growthLevel))
@@ -959,6 +959,28 @@ namespace WzComparerR2.CharaSimControl
         private static int Measure(Graphics g, string text, Font font)
         {
             return TextRenderer.MeasureText(g, text, font, new Size(int.MaxValue, int.MaxValue), TextFlags).Width;
+        }
+
+        private static string WrapSkillNames(Graphics g, List<string> names)
+        {
+            var lines = new List<string>();
+            string line = names[0];
+            var font = ModernTooltipTypography.DetailFont;
+            for (int i = 1; i < names.Count; i++)
+            {
+                string joined = line + "，" + names[i];
+                if (Measure(g, joined, font) <= Right - ValueX)
+                {
+                    line = joined;
+                }
+                else
+                {
+                    lines.Add(line);
+                    line = names[i];
+                }
+            }
+            lines.Add(line);
+            return string.Join("\n", lines);
         }
 
         private static void DrawCentered(Graphics g, string text, Font font, Color color, ref int y, int lineHeight)

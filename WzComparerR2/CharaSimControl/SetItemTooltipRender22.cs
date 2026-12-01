@@ -18,7 +18,7 @@ namespace WzComparerR2.CharaSimControl
         private const int Inset = 14;
         private const int Right = 283;
         private const int TypeColumnWidth = 76;
-        private const int LineHeight = 15;
+        private const int LineHeight = 17;
         private const TextFormatFlags TextFlags = TextFormatFlags.NoPadding | TextFormatFlags.NoPrefix;
         private static readonly Color DisabledText = Color.FromArgb(133, 145, 159);
         private static readonly Color MutedText = Color.FromArgb(183, 191, 197);
@@ -209,7 +209,7 @@ namespace WzComparerR2.CharaSimControl
             var left = ModernTooltipResources.UIToolTipNew_img_Item_Equip_frame_common_category_w;
             var middle = ModernTooltipResources.UIToolTipNew_img_Item_Equip_frame_common_category_c;
             var right = ModernTooltipResources.UIToolTipNew_img_Item_Equip_frame_common_category_e;
-            var font = ModernTooltipTypography.DetailBoldFont;
+            var font = ModernTooltipTypography.BadgeBoldFont;
             int textWidth = MeasureText(graphics, $"{count} / {maxCount}", font);
             int x = Right - left.Width - textWidth - right.Width;
             graphics.DrawImageUnscaled(left, x, y);
