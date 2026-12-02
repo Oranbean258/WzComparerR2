@@ -42,7 +42,7 @@
   <data name="ItemMagicExpiration" xml:space="preserve"><value>魔法时间：至 {0:yyyy年M月d日 HH时}</value></data>
   <data name="GearAdditionalPotential" xml:space="preserve"><value>附加潜能</value></data>
   <data name="GearAttackSpeed" xml:space="preserve"><value>攻击速度</value></data>
-  <data name="GearAttackSpeedStage" xml:space="preserve"><value>{0}阶段</value></data>
+  <data name="GearAttackSpeedStage" xml:space="preserve"><value>第{0}阶段</value></data>
   <data name="GearAttackSpeedValue" xml:space="preserve"><value>{0}（{1}）</value></data>
   <data name="GearBonusStatUnavailable" xml:space="preserve"><value>无法设置或重设额外属性</value></data>
   <data name="GearCategoryAccessory" xml:space="preserve"><value>饰品</value></data>
@@ -66,7 +66,7 @@
   <data name="GearGrowthValue" xml:space="preserve"><value>{0}　经验值 0%</value></data>
   <data name="GearHammer" xml:space="preserve"><value>黄金锤强化 {0} 次</value></data>
   <data name="GearHammerMax" xml:space="preserve"><value>黄金锤强化 {0} 次（已达上限）</value></data>
-  <data name="GearJobAll" xml:space="preserve"><value>全职业</value></data>
+  <data name="GearJobAll" xml:space="preserve"><value>通用</value></data>
   <data name="GearJobArcher" xml:space="preserve"><value>弓箭手</value></data>
   <data name="GearJobBeginner" xml:space="preserve"><value>新手</value></data>
   <data name="GearJobMagician" xml:space="preserve"><value>魔法师</value></data>
@@ -79,7 +79,7 @@
   <data name="GearPotential" xml:space="preserve"><value>潜能</value></data>
   <data name="GearPotentialBlocked" xml:space="preserve"><value>无法强化</value></data>
   <data name="GearPotentialEpic" xml:space="preserve"><value>A级</value></data>
-  <data name="GearPotentialHeader" xml:space="preserve"><value>{0}：{1}</value></data>
+  <data name="GearPotentialHeader" xml:space="preserve"><value>{0} : {1}</value></data>
   <data name="GearPotentialLegendary" xml:space="preserve"><value>SS级</value></data>
   <data name="GearPotentialNone" xml:space="preserve"><value>无</value></data>
   <data name="GearPotentialRare" xml:space="preserve"><value>B级</value></data>
@@ -88,14 +88,15 @@
   <data name="GearReducedLevel" xml:space="preserve"><value>Lv. {0}（{1} − {2}）</value></data>
   <data name="GearRequiredDexterity" xml:space="preserve"><value>需求敏捷</value></data>
   <data name="GearRequiredFame" xml:space="preserve"><value>需求人气</value></data>
-  <data name="GearRequiredGender" xml:space="preserve"><value>穿戴性别</value></data>
+  <data name="GearRequiredGender" xml:space="preserve"><value>佩戴性别</value></data>
   <data name="GearRequiredIntelligence" xml:space="preserve"><value>需求智力</value></data>
-  <data name="GearRequiredJob" xml:space="preserve"><value>穿戴职业</value></data>
-  <data name="GearRequiredLevel" xml:space="preserve"><value>需求等级</value></data>
+  <data name="GearRequiredJob" xml:space="preserve"><value>佩戴职业</value></data>
+  <data name="GearRequiredLevel" xml:space="preserve"><value>要求等级</value></data>
   <data name="GearRequiredLuck" xml:space="preserve"><value>需求运气</value></data>
   <data name="GearRequiredStrength" xml:space="preserve"><value>需求力量</value></data>
   <data name="GearRoyalSpecial" xml:space="preserve"><value>皇家特别款</value></data>
-  <data name="GearScrollEnhancement" xml:space="preserve"><value>卷轴强化 {0} 次（剩余 {1} 次，可修复 0 次）</value></data>
+  <data name="GearScrollEnhancement" xml:space="preserve"><value>卷轴强化{0}次（剩余{1}次, 可恢复0次）</value></data>
+  <data name="GearScrollEnhancementNone" xml:space="preserve"><value>卷轴 强化 无 （剩余{0}次, 可恢复0次）</value></data>
   <data name="GearScrollName" xml:space="preserve"><value>{0} +{1}</value></data>
   <data name="GearSealLevel" xml:space="preserve"><value>封印解除阶段</value></data>
   <data name="GearSet" xml:space="preserve"><value>套装效果</value></data>
@@ -121,10 +122,10 @@
   <data name="GearGatherSpeed" xml:space="preserve"><value>{0}速度 +{1}%</value></data>
   <data name="GearGatherYield" xml:space="preserve"><value>最多获得 {1} 个道具</value></data>
   <data name="GearGatherRequirement" xml:space="preserve"><value>需要{0}技能达到 {1} 级</value></data>
-  <data name="GearSoulWeaponRequired" xml:space="preserve"><value>灵魂：需要转换为灵魂武器</value></data>
+  <data name="GearSoulWeaponRequired" xml:space="preserve"><value>灵魂 : 需变为灵魂武器</value></data>
   <data name="GearPetStatTransferBlocked" xml:space="preserve"><value>无法使用宠物装备能力值转移卷轴。</value></data>
   <data name="GearAppearanceChangeBlocked" xml:space="preserve"><value>无法更改外观。</value></data>
-  <data name="SetModernEffectHeading" xml:space="preserve"><value>{0}件套效果</value></data>
+  <data name="SetModernEffectHeading" xml:space="preserve"><value>{0}套装效果</value></data>
   <data name="SetEffectCombinedStats" xml:space="preserve"><value>{0}, {1}</value></data>
   <data name="SetEffectStatValue" xml:space="preserve"><value>{0}  {1}</value></data>
   <data name="SetEffectPercentValue" xml:space="preserve"><value>{0}  {1}%</value></data>
@@ -166,16 +167,17 @@
   <data name="GearShareOnce" xml:space="preserve"><value>账号内可转移一次</value></data>
   <data name="GearLevelValue" xml:space="preserve"><value>Lv. {0}</value></data>
   <data name="GearBossDamage" xml:space="preserve"><value>首领怪物伤害</value></data>
-  <data name="GearIgnoreDefense" xml:space="preserve"><value>无视怪物防御率</value></data>
+  <data name="GearMagicAttack" xml:space="preserve"><value>魔法攻击力</value></data>
+  <data name="GearIgnoreDefense" xml:space="preserve"><value>无视怪物防御力</value></data>
   <data name="GearNormalMonsterDamage" xml:space="preserve"><value>普通怪物伤害</value></data>
-  <data name="GearLimitBreak" xml:space="preserve"><value>伤害上限突破量 {0}</value></data>
+  <data name="GearLimitBreak" xml:space="preserve"><value>突破上限武器</value></data>
   <data name="GearDamageCapHundredMillions" xml:space="preserve"><value>{0}亿</value></data>
   <data name="GearDamageCapTenThousands" xml:space="preserve"><value>{0}万</value></data>
   <data name="GearEnhanceStarForce" xml:space="preserve"><value>星之力</value></data>
   <data name="GearEnhanceScroll" xml:space="preserve"><value>卷轴</value></data>
   <data name="GearEnhanceBonusStats" xml:space="preserve"><value>额外属性</value></data>
   <data name="GearEnhancementUnavailable" xml:space="preserve"><value>无法进行{0}强化</value></data>
-  <data name="GearEnhancementHelp" xml:space="preserve"><value>可通过 NPC 或采集键查看强化详情</value></data>
+  <data name="GearEnhancementHelp" xml:space="preserve"><value>可通过互动/采集键查看强化详情</value></data>
   <data name="GearDestinyInheritance" xml:space="preserve"><value>继承命运武器属性</value></data>
   <data name="GearGenesisInheritance" xml:space="preserve"><value>继承强化后的创世武器属性</value></data>
   <data name="GearFixedPotential" xml:space="preserve"><value>{0}（无法继续强化）</value></data>

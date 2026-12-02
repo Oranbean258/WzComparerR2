@@ -19,6 +19,7 @@ namespace WzComparerR2.CharaSimControl
         private const int Right = 283;
         private const int TypeColumnWidth = 76;
         private const int LineHeight = 17;
+        private const int EffectLineHeight = 15;
         private const TextFormatFlags TextFlags = TextFormatFlags.NoPadding | TextFormatFlags.NoPrefix;
         private static readonly Color DisabledText = Color.FromArgb(133, 145, 159);
         private static readonly Color MutedText = Color.FromArgb(183, 191, 197);
@@ -187,19 +188,23 @@ namespace WzComparerR2.CharaSimControl
                 int textLeft = worldEffect ? Inset : Inset + labelWidth;
                 if (worldEffect)
                     y += LineHeight;
+                int effectTextTop = y;
                 foreach (var (summary, style) in ModernSetEffectText.GetSummaries(effect.Value, StringLinker, IsCombineProperties))
                 {
                     if (style == ModernSetEffectText.LineStyle.Potential)
                     {
                         var colors = new Dictionary<string, Color> { { string.Empty, color } };
-                        GearGraphics.DrawString(graphics, summary, ModernTooltipTypography.DetailFont, colors, textLeft, Right, ref y, LineHeight);
+                        GearGraphics.DrawString(graphics, summary, ModernTooltipTypography.DetailFont, colors, textLeft, Right, ref y, EffectLineHeight);
                     }
                     else
                     {
                         int left = style == ModernSetEffectText.LineStyle.TimeHeading ? 10 : textLeft;
-                        GearGraphics.DrawPlainText(graphics, summary, ModernTooltipTypography.DetailFont, color, left, Right, ref y, LineHeight);
+                        GearGraphics.DrawPlainText(graphics, summary, ModernTooltipTypography.DetailFont, color, left, Right, ref y, EffectLineHeight);
                     }
                 }
+                // Keep the spacing after the last row of each effect group.
+                if (y > effectTextTop)
+                    y += LineHeight - EffectLineHeight;
                 y = Math.Max(y, labelLine + LineHeight) + 7;
             }
         }
@@ -209,7 +214,7 @@ namespace WzComparerR2.CharaSimControl
             var left = ModernTooltipResources.UIToolTipNew_img_Item_Equip_frame_common_category_w;
             var middle = ModernTooltipResources.UIToolTipNew_img_Item_Equip_frame_common_category_c;
             var right = ModernTooltipResources.UIToolTipNew_img_Item_Equip_frame_common_category_e;
-            var font = ModernTooltipTypography.BadgeBoldFont;
+            var font = ModernTooltipTypography.SetCountFont;
             int textWidth = MeasureText(graphics, $"{count} / {maxCount}", font);
             int x = Right - left.Width - textWidth - right.Width;
             graphics.DrawImageUnscaled(left, x, y);

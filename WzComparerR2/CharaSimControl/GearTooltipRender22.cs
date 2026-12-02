@@ -20,18 +20,19 @@ namespace WzComparerR2.CharaSimControl
         private const int Left = 15;
         private const int Right = Width - Left;
         private const int ValueX = 100;
-        private const int LineHeight = 18;
+        private const int LineHeight = 16;
 
         private const TextFormatFlags TextFlags = TextFormatFlags.NoPadding | TextFormatFlags.NoPrefix;
         private static readonly Color Subdued = Color.FromArgb(183, 191, 197);
         private static readonly Color DarkGray = Color.FromArgb(133, 145, 159);
-        private static readonly Color Orange = Color.FromArgb(255, 138, 24);
+        private static readonly Color RestrictionColor = Color.FromArgb(255, 102, 51);
         private static readonly Color Emphasis = Color.FromArgb(255, 204, 0);
         private static readonly Dictionary<string, Color> TextColors = new Dictionary<string, Color>
         {
             { "c", Emphasis },
             { "$e", GearGraphics.ScrollEnhancementColor },
             { "$y", GearGraphics.gearCyanColor },
+            { "$g", Subdued },
         };
 
         public override Bitmap Render()
@@ -60,8 +61,8 @@ namespace WzComparerR2.CharaSimControl
                 DrawRequirements(g, ref y);
                 y -= 1;
                 DrawProperties(g, separators, text, destinyPhase, ref y);
-                DrawDescription(g, separators, text, ref y);
                 DrawLimitBreak(g, separators, ref y);
+                DrawDescription(g, separators, text, ref y);
                 DrawEnhancements(g, separators, destinyPhase, maxStar, ref y);
                 DrawRestrictions(g, ref y);
             }
@@ -223,21 +224,21 @@ namespace WzComparerR2.CharaSimControl
             }
             if (trade.Count > 0)
             {
-                DrawCentered(g, string.Join(" ", trade), ModernTooltipTypography.DetailFont, Orange, ref y, LineHeight);
+                DrawCentered(g, string.Join(" ", trade), ModernTooltipTypography.DetailFont, RestrictionColor, ref y, LineHeight);
             }
             string accountSharing = Gear.GetBooleanValue(GearPropType.accountSharable) && Gear.GetBooleanValue(GearPropType.sharableOnce)
                 ? QuickViewText.Get("GearShareOnce")
                 : GetPropertyText(GearPropType.accountSharable);
             if (!string.IsNullOrEmpty(accountSharing))
             {
-                DrawCentered(g, accountSharing, ModernTooltipTypography.DetailFont, Orange, ref y, LineHeight);
+                DrawCentered(g, accountSharing, ModernTooltipTypography.DetailFont, RestrictionColor, ref y, LineHeight);
             }
             if (Gear.TimeLimited)
             {
                 string expiration = QuickViewText.Format("GearExpires", DateTime.Now.AddDays(7));
                 string extension = GetPropertyText(GearPropType.notExtend);
                 DrawCentered(g, extension == null ? expiration : expiration + " " + extension,
-                    ModernTooltipTypography.DetailFont, Orange, ref y, LineHeight);
+                    ModernTooltipTypography.DetailFont, RestrictionColor, ref y, LineHeight);
             }
 
             y -= 1;
@@ -350,7 +351,7 @@ namespace WzComparerR2.CharaSimControl
             var middle = ModernTooltipResources.UIToolTipNew_img_Item_Equip_frame_common_category_c;
             var end = ModernTooltipResources.UIToolTipNew_img_Item_Equip_frame_common_category_e;
             using var texture = new TextureBrush(middle, WrapMode.Tile);
-            var font = ModernTooltipTypography.BadgeFont;
+            var font = ModernTooltipTypography.DetailFont;
             int x = Right;
             for (int index = labels.Count - 1; index >= 0; index--)
             {
@@ -364,7 +365,7 @@ namespace WzComparerR2.CharaSimControl
 
                 g.DrawImageUnscaled(start, x - chipWidth, y);
                 g.FillRectangle(texture, x - end.Width - labelWidth, y, labelWidth, middle.Height);
-                TextRenderer.DrawText(g, labels[index], font, new Point(x - end.Width - labelWidth, y + 2), Subdued, TextFlags);
+                TextRenderer.DrawText(g, labels[index], font, new Point(x - end.Width - labelWidth, y), Subdued, TextFlags);
                 g.DrawImageUnscaled(end, x - end.Width, y);
                 x -= chipWidth + 3;
             }
@@ -395,24 +396,36 @@ namespace WzComparerR2.CharaSimControl
                     _ => string.Join("、", names.Where((_, index) => (jobMask & (1 << index)) != 0).Select(QuickViewText.Get)),
                 };
             }
-            DrawRow(g, QuickViewText.Get("GearRequiredJob"), jobs, ref y);
+            DrawRow(g, QuickViewText.Get("GearRequiredJob"), jobs.Replace("可穿戴装备", "").Replace("可使用", ""), ref y);
 
             Gear.Props.TryGetValue(GearPropType.reqLevel, out int level);
             Gear.Props.TryGetValue(GearPropType.reduceReq, out int reduction);
             int requiredLevel = Math.Max(0, level - reduction);
+            int gender = Gear.GetGender(Gear.ItemID);
+            string genderLabel = QuickViewText.Get("GearRequiredGender");
+            string genderValue = gender == 0 || gender == 1
+                ? QuickViewText.Get(gender == 0 ? "GearGenderMale" : "GearGenderFemale")
+                : null;
             if (level > 0)
             {
                 string number = reduction > 0
                     ? QuickViewText.Format("GearReducedLevel", requiredLevel, level, reduction)
                     : QuickViewText.Format("GearLevelValue", requiredLevel);
+                const int genderLabelX = 232;
+                const int genderValueX = 300;
+                var font = ModernTooltipTypography.DetailFont;
+                if (genderValue != null && Measure(g, number, font) <= genderLabelX - ValueX - 4 &&
+                    Measure(g, genderLabel, font) <= genderValueX - genderLabelX - 4 &&
+                    Measure(g, genderValue, font) <= Width - genderValueX - 8)
+                {
+                    TextRenderer.DrawText(g, genderLabel, font, new Point(genderLabelX, y), Subdued, TextFlags);
+                    TextRenderer.DrawText(g, genderValue, font, new Point(genderValueX, y), Color.White, TextFlags);
+                    genderValue = null;
+                }
                 DrawRow(g, QuickViewText.Get("GearRequiredLevel"), number, ref y,
                     CharacterStatus != null && CharacterStatus.Level < requiredLevel ? Color.Salmon : Color.White);
             }
-            int gender = Gear.GetGender(Gear.ItemID);
-            if (gender == 0 || gender == 1)
-            {
-                DrawRow(g, QuickViewText.Get("GearRequiredGender"), QuickViewText.Get(gender == 0 ? "GearGenderMale" : "GearGenderFemale"), ref y);
-            }
+            DrawRow(g, genderLabel, genderValue, ref y);
 
             var stats = new[]
             {
@@ -598,33 +611,41 @@ namespace WzComparerR2.CharaSimControl
 
             string label = prop switch
             {
-                GearPropType.incSTR or GearPropType.incSTRr => "STR",
-                GearPropType.incDEX or GearPropType.incDEXr => "DEX",
-                GearPropType.incINT or GearPropType.incINTr => "INT",
-                GearPropType.incLUK or GearPropType.incLUKr => "LUK",
+                GearPropType.incMAD or GearPropType.incMADr => QuickViewText.Get("GearMagicAttack"),
                 GearPropType.bdR or GearPropType.incBDR => QuickViewText.Get("GearBossDamage"),
                 GearPropType.imdR or GearPropType.incIMDR => QuickViewText.Get("GearIgnoreDefense"),
                 GearPropType.nbdR => QuickViewText.Get("GearNormalMonsterDamage"),
                 _ => null,
             };
-            string compact = original;
-            if (label != null && (prop == GearPropType.bdR || prop == GearPropType.incBDR || prop == GearPropType.nbdR))
+            bool enhanced = value > standardValue;
+            string formatted = enhanced ? ItemStringHelper.GetGearPropDiffString(prop, value, standardValue) : original;
+            string amount;
+            int split = original.IndexOfAny(new[] { ':', '：' });
+            if (prop is GearPropType.bdR or GearPropType.incBDR or GearPropType.nbdR)
             {
-                compact = label + "   " + value.ToString("+0;-0;0", CultureInfo.CurrentCulture) + "%";
+                amount = value.ToString("+0;-0;0", CultureInfo.CurrentCulture) + "%";
+            }
+            else if (split >= 0)
+            {
+                label ??= original.Substring(0, split).TrimEnd();
+                amount = original.Substring(split + 1).TrimStart();
             }
             else
             {
-                int split = original.IndexOfAny(new[] { ':', '：' });
-                if (split >= 0)
-                {
-                    compact = (label ?? original.Substring(0, split).TrimEnd()) + "   " + original.Substring(split + 1).TrimStart();
-                }
+                DrawText(g, formatted, ref y);
+                return;
             }
 
-            string formatted = value > standardValue
-                ? ItemStringHelper.GetGearPropDiffString(prop, value, standardValue).Replace(original, compact)
-                : compact;
-            DrawText(g, formatted, ref y);
+            var font = ModernTooltipTypography.DetailFont;
+            int amountX = Left + Measure(g, label, font) + 12;
+            if (amountX + Measure(g, amount, font) > Right)
+            {
+                DrawText(g, formatted.Replace(original, label + "  " + amount), ref y);
+                return;
+            }
+
+            TextRenderer.DrawText(g, label, font, new Point(Left, y), enhanced ? GearGraphics.gearCyanColor : Color.White, TextFlags);
+            DrawText(g, formatted.Replace(original, amount), ref y, x: amountX);
         }
 
         private void DrawLimitBreak(Graphics g, List<int> separators, ref int y)
@@ -636,8 +657,8 @@ namespace WzComparerR2.CharaSimControl
                     separators.Add(y);
                     y += 7;
                 }
-                DrawText(g, QuickViewText.Format("GearLimitBreak", FormatDamageCap(value)), ref y, Color.FromArgb(204, 255, 0));
-                y += 4;
+                var color = Color.FromArgb(204, 255, 0);
+                DrawRow(g, QuickViewText.Get("GearLimitBreak"), FormatDamageCap(value), ref y, color, labelColor: color);
             }
         }
 
@@ -693,8 +714,7 @@ namespace WzComparerR2.CharaSimControl
                 }
                 if (canScroll)
                 {
-                    DrawText(g, QuickViewText.Format("GearScrollEnhancement", Gear.ScrollUp, upgrades), ref y,
-                        Gear.ScrollUp == 0 ? DarkGray : Color.White);
+                    DrawScrollEnhancement(g, upgrades, ref y);
                 }
                 if (Gear.GetBooleanValue(GearPropType.superiorEqp))
                 {
@@ -731,7 +751,7 @@ namespace WzComparerR2.CharaSimControl
             }
             else if (Gear.type == GearType.petEquip)
             {
-                DrawText(g, QuickViewText.Format("GearScrollEnhancement", Gear.ScrollUp, upgrades), ref y, DarkGray);
+                DrawScrollEnhancement(g, upgrades, ref y, DarkGray);
                 y += 4;
             }
 
@@ -744,6 +764,14 @@ namespace WzComparerR2.CharaSimControl
                     Color.White, Left + 14, Right, ref y, LineHeight);
                 y += 4;
             }
+        }
+
+        private void DrawScrollEnhancement(Graphics g, int upgrades, ref int y, Color? color = null)
+        {
+            string text = Gear.ScrollUp == 0
+                ? QuickViewText.Format("GearScrollEnhancementNone", upgrades)
+                : QuickViewText.Format("GearScrollEnhancement", Gear.ScrollUp, upgrades);
+            DrawText(g, text, ref y, color ?? (Gear.ScrollUp == 0 ? DarkGray : Color.White));
         }
 
         private static void DrawPotential(Graphics g, string label, GearGrade grade, Potential[] options,
@@ -879,11 +907,11 @@ namespace WzComparerR2.CharaSimControl
 
         private void DrawRestrictions(Graphics g, ref int y)
         {
-            DrawText(g, GetPropertyText(GearPropType.tradeAvailable), ref y, Orange);
-            DrawText(g, GetPropertyText(GearPropType.accountShareTag), ref y, Orange);
+            DrawText(g, GetPropertyText(GearPropType.tradeAvailable)?.TrimStart().Replace("#c", "#$g"), ref y);
+            DrawText(g, GetPropertyText(GearPropType.accountShareTag)?.TrimStart().Replace("#c", "#$g"), ref y);
             if (Gear.GetBooleanValue(GearPropType.noLookChange))
             {
-                DrawText(g, QuickViewText.Get("GearAppearanceChangeBlocked"), ref y, Orange);
+                DrawText(g, QuickViewText.Get("GearAppearanceChangeBlocked"), ref y, RestrictionColor);
             }
 
             var restrictions = new List<string>();
@@ -909,10 +937,10 @@ namespace WzComparerR2.CharaSimControl
             }
             if (restrictions.Count > 0)
             {
-                DrawText(g, string.Join("，", restrictions), ref y, Orange);
+                DrawText(g, string.Join("，", restrictions), ref y, RestrictionColor);
             }
-            DrawText(g, GetPropertyText(GearPropType.blockGoldHammer), ref y, Orange);
-            DrawText(g, GetPropertyText(GearPropType.mintable), ref y, Orange);
+            DrawText(g, GetPropertyText(GearPropType.blockGoldHammer), ref y, RestrictionColor);
+            DrawText(g, GetPropertyText(GearPropType.mintable), ref y, RestrictionColor);
         }
 
         private string GetGearName(int itemId)
@@ -942,7 +970,7 @@ namespace WzComparerR2.CharaSimControl
                 : null;
         }
 
-        private static void DrawRow(Graphics g, string label, string value, ref int y, Color? color = null)
+        private static void DrawRow(Graphics g, string label, string value, ref int y, Color? color = null, Color? labelColor = null)
         {
             if (string.IsNullOrWhiteSpace(value))
             {
@@ -951,7 +979,7 @@ namespace WzComparerR2.CharaSimControl
 
             int labelY = y;
             var font = ModernTooltipTypography.DetailFont;
-            DrawPlain(g, label, font, Subdued, Left, ValueX - 4, ref labelY, LineHeight);
+            DrawPlain(g, label, font, labelColor ?? Subdued, Left, ValueX - 4, ref labelY, LineHeight);
             DrawPlain(g, value, font, color ?? Color.White, ValueX, Right, ref y, LineHeight);
             y = Math.Max(y, labelY);
         }
@@ -1010,7 +1038,7 @@ namespace WzComparerR2.CharaSimControl
             }
         }
 
-        private static void DrawText(Graphics g, string value, ref int y, Color? color = null)
+        private static void DrawText(Graphics g, string value, ref int y, Color? color = null, int x = Left)
         {
             if (string.IsNullOrWhiteSpace(value))
             {
@@ -1019,11 +1047,11 @@ namespace WzComparerR2.CharaSimControl
 
             if (value.IndexOf('#') >= 0)
             {
-                GearGraphics.DrawString(g, value, ModernTooltipTypography.DetailFont, TextColors, Left, Right, ref y, LineHeight);
+                GearGraphics.DrawString(g, value, ModernTooltipTypography.DetailFont, TextColors, x, Right, ref y, LineHeight);
             }
             else
             {
-                DrawPlain(g, value, ModernTooltipTypography.DetailFont, color ?? Color.White, Left, Right, ref y, LineHeight);
+                DrawPlain(g, value, ModernTooltipTypography.DetailFont, color ?? Color.White, x, Right, ref y, LineHeight);
             }
         }
 
