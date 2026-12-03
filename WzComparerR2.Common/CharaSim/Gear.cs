@@ -145,6 +145,7 @@ namespace WzComparerR2.CharaSim
                 gear.Props.Add(p.Key, p.Value);
             }
             gear.Options = (Potential[])this.Options.Clone();
+            gear.AdditionalOptions = (Potential[])this.AdditionalOptions.Clone();
             gear.Additions = new List<Addition>(this.Additions);
             return gear;
         }

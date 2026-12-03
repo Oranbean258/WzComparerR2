@@ -1,6 +1,4 @@
 ﻿using System;
-using System.Collections.Generic;
-using System.Text;
 using System.Drawing;
 using System.Windows.Forms;
 using WzComparerR2.Common;
@@ -17,6 +15,17 @@ namespace WzComparerR2.CharaSimControl
             this.menu = new ContextMenuStrip();
             this.menu.Items.Add(new ToolStripMenuItem("复制(&C)", null, tsmiCopy_Click));
             this.menu.Items.Add(new ToolStripMenuItem("保存(&S)", null, tsmiSave_Click));
+            var enhancementSeparator = new ToolStripSeparator();
+            var enhancementItem = new ToolStripMenuItem("强化设置…", null, EditGearEnhancement);
+            var resetEnhancementItem = new ToolStripMenuItem("恢复原始预览", null, ResetGearEnhancement);
+            this.menu.Items.AddRange(new ToolStripItem[] { enhancementSeparator, enhancementItem, resetEnhancementItem });
+            this.menu.Opening += (_, _) =>
+            {
+                bool canEditGear = this.ShowMenu && this.item is Gear;
+                enhancementSeparator.Visible = canEditGear;
+                enhancementItem.Visible = canEditGear;
+                resetEnhancementItem.Visible = canEditGear && this.previewGear != null;
+            };
             this.ContextMenuStrip = this.menu;
 
             this.Size = new Size(1, 1);
@@ -32,8 +41,9 @@ namespace WzComparerR2.CharaSimControl
         }
 
         private object item;
+        private Gear previewGear;
 
-        private ContextMenuStrip menu;
+        private readonly ContextMenuStrip menu;
         private bool showMenu;
         private bool showID;
         private readonly GearTooltipRender2 classicGearRender = new GearTooltipRender2();
@@ -44,7 +54,14 @@ namespace WzComparerR2.CharaSimControl
         public Object TargetItem
         {
             get { return item; }
-            set { item = value; }
+            set
+            {
+                if (!ReferenceEquals(item, value))
+                {
+                    this.previewGear = null;
+                }
+                item = value;
+            }
         }
 
         public StringLinker StringLinker { get; set; }
@@ -130,49 +147,11 @@ namespace WzComparerR2.CharaSimControl
                 FamiliarRender.Familiar = this.item as Familiar;
                 // FamiliarRender.UseAssembleUI = EnableAssembleTooltip;
             }
-            else if (item is Gear)
+            else if (item is Gear gear)
             {
-                renderer = GearRender;
-                GearRender.Gear = this.TargetItem as Gear;
-
-                if (false)
-                {
-                    Gear g = GearRender.Gear;
-                    if (this.StringLinker.StringEqp.ContainsKey(g.ItemID))
-                    {
-                        this.StringLinker.StringEqp[g.ItemID].Name = "暴君之高卡文黑锅";
-                        this.StringLinker.StringEqp[g.ItemID].Desc = @"""#c这个锅 我背了！#"" ————gaokawen";
-                    }
-                    g.Star = 25;
-                    g.Grade = GearGrade.SS;
-                    g.AdditionGrade = GearGrade.B;
-                    g.Props[GearPropType.reqLevel] = 250;
-                    g.Props[GearPropType.reqSTR] = 6;
-                    g.Props[GearPropType.reqDEX] = 6;
-                    g.Props[GearPropType.reqINT] = 6;
-                    g.Props[GearPropType.reqLUK] = 6;
-                    g.Props[GearPropType.reqPOP] = 666;
-                    g.Props[GearPropType.level] = 1;
-                    g.Props[GearPropType.reqJob] = 0;
-                    g.Props[GearPropType.incPAD] = 6;
-                    g.Props[GearPropType.incMAD] = 6;
-                    g.Props[GearPropType.incPDD] = 666;
-                    g.Props[GearPropType.incMDD] = 666;
-                    g.Props[GearPropType.tuc] = 66;
-                    g.Props[GearPropType.superiorEqp] = 1;
-                    g.Props[GearPropType.tradeAvailable] = 2;
-                    //g.Props[GearPropType.charismaEXP] = 88;
-                    //g.Props[GearPropType.willEXP] = 88;
-                    //g.Props[GearPropType.charmEXP] = 88;
-                    g.Props[GearPropType.nActivatedSocket] = 1;
-                    //g.Props[GearPropType.setItemID] = 135;
-                    //g.Options[0] = Potential.LoadFromWz(60001, 3);
-                    //g.Options[1] = Potential.LoadFromWz(60001, 3);
-                    //g.Options[2] = Potential.LoadFromWz(60001, 3);
-                    //g.AdditionalOptions[0] = Potential.LoadFromWz(32086, 10);
-                    //g.AdditionalOptions[1] = Potential.LoadFromWz(32086, 10);
-                    //g.AdditionalOptions[2] = Potential.LoadFromWz(32086, 10);
-                }
+                var gearRenderer = this.GearRender;
+                gearRenderer.Gear = this.previewGear ?? gear;
+                renderer = gearRenderer;
             }
             else if (item is Skill)
             {
@@ -202,6 +181,34 @@ namespace WzComparerR2.CharaSimControl
             }
             renderer.StringLinker = StringLinker;
             this.Bitmap = renderer.Render();
+        }
+
+        private void EditGearEnhancement(object sender, EventArgs e)
+        {
+            if (this.item is not Gear gear)
+            {
+                return;
+            }
+
+            int destinyPhase = Gear.IsWeapon(gear.type)
+                ? CharaSimLoader.GetDestinyWeaponPhase(gear.ItemID, gear.SourceWzFile)
+                : 0;
+            var rules = new GearEnhancementRules(gear, destinyPhase);
+            StringResult text = null;
+            this.StringLinker?.StringEqp.TryGetValue(gear.ItemID, out text);
+            string gearName = text?.Name ?? QuickViewText.Get("GearUnknownName");
+            using var dialog = new FrmGearEnhancement(gear, this.previewGear ?? gear, rules, gearName);
+            if (dialog.ShowDialog(this) == DialogResult.OK && ReferenceEquals(this.item, gear))
+            {
+                this.previewGear = dialog.PreviewGear;
+                this.Refresh();
+            }
+        }
+
+        private void ResetGearEnhancement(object sender, EventArgs e)
+        {
+            this.previewGear = null;
+            this.Refresh();
         }
 
         void AfrmTooltip_MouseClick(object sender, System.Windows.Forms.MouseEventArgs e)

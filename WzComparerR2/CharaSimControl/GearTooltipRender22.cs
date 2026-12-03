@@ -140,27 +140,8 @@ namespace WzComparerR2.CharaSimControl
             {
                 return 0;
             }
-            if (destinyPhase > 0 || Gear.IsGenesisWeapon)
-            {
-                return Math.Max(Gear.Star, destinyPhase == 2 ? 25 : 22);
-            }
-            if (Gear.GetMaxStar() == 0)
-            {
-                return Gear.Star;
-            }
-
-            Gear.Props.TryGetValue(GearPropType.reqLevel, out int level);
-            bool superior = Gear.GetBooleanValue(GearPropType.superiorEqp);
-            int cap = level switch
-            {
-                >= 138 => superior ? 15 : 30,
-                >= 128 => superior ? 12 : 20,
-                >= 118 => superior ? 10 : 15,
-                >= 108 => superior ? 8 : 10,
-                >= 95 => superior ? 5 : 8,
-                _ => superior ? 3 : 5,
-            };
-            return Math.Max(Gear.Star, cap);
+            int cap = GearEnhancementRules.GetModernStarCap(Gear, destinyPhase);
+            return cap == 0 ? Gear.Star : Math.Max(Gear.Star, cap);
         }
 
         private void DrawHeader(Graphics g, StringResult text, int maxStar, ref int y)
@@ -679,12 +660,8 @@ namespace WzComparerR2.CharaSimControl
 
         private void DrawEnhancements(Graphics g, List<int> separators, int destinyPhase, int maxStar, ref int y)
         {
-            bool enhanceable = !Gear.Cash && (Gear.type is not (GearType.body or GearType.head or
-                GearType.face or GearType.face2 or GearType.hair or GearType.hair2 or GearType.hair3 or GearType.hair4 or
-                GearType.face_n or GearType.hair_n or GearType.head_n or GearType.hair2_n or
-                GearType.medal or GearType.android or GearType.shovel or GearType.pickaxe or GearType.petEquip));
             Gear.Props.TryGetValue(GearPropType.tuc, out int upgrades);
-            if (enhanceable)
+            if (GearEnhancementRules.SupportsStandardEnhancement(Gear))
             {
                 if (separators.Count == 1)
                 {
